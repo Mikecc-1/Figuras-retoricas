@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figuras Retóricas - Guía Interactiva PAU</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        academic: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        .literary-quote {
+            font-family: 'Lora', serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:py-0 md:h-20 gap-3">
+                <!-- Brand -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-800 text-white flex items-center justify-center shadow-md font-serif font-bold text-xl">
+                            ƒR
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+                                Saber Literario: Figuras Retóricas
+                            </h1>
+                            <p class="text-xs text-slate-500 font-medium">32 Recursos Oficiales · Preparación PAU / Selectividad</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto" aria-label="Secciones principales">
+                    <button id="tab-btn-estudio" onclick="switchTab('estudio')" class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 whitespace-nowrap bg-white text-indigo-700 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        <span>1. Tabla de Estudio</span>
+                        <span class="text-xs bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded-md font-bold">32</span>
+                    </button>
+                    <button id="tab-btn-test" onclick="switchTab('test')" class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>2. Test Opción Múltiple</span>
+                        <span id="nav-badge-test" class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md font-bold">0/60</span>
+                    </button>
+                    <button id="tab-btn-escritura" onclick="switchTab('escritura')" class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        <span>3. Práctica Escrita</span>
+                        <span id="nav-badge-escritura" class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded-md font-bold">0/60</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 1: TABLA DE ESTUDIO (TEORÍA Y EJEMPLOS)           -->
+        <!-- ========================================================= -->
+        <section id="section-estudio" class="fade-in space-y-6">
+            <!-- Intro & Tip Banner -->
+            <div class="bg-gradient-to-r from-indigo-900 to-blue-900 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-indigo-800/80 border border-indigo-600/50 text-indigo-200 text-xs font-semibold uppercase tracking-wider">
+                        Orientaciones PAU · Temario Completo
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold">Catálogo de las 32 Figuras Retóricas</h2>
+                    <p class="text-indigo-100 text-sm leading-relaxed">
+                        Consulta la definición precisa, la pregunta clave para detectar cada recurso en el examen y ejemplos comentados divididos según afecten al significante (<strong>dicción</strong>) o al significado (<strong>pensamiento</strong>).
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 lg:max-w-sm shrink-0">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        Ten en cuenta en el examen
+                    </p>
+                    <p class="text-xs text-indigo-50 leading-relaxed">
+                        Las <strong>figuras de dicción</strong> son las más fáciles de reconocer formalmente. Si localizas una en un fragmento del examen, es una apuesta segura porque está menos sujeta a interpretación subjetiva.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Search & Category Filter Controls -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+                <!-- Search Input -->
+                <div class="relative flex-grow max-w-xl">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <input type="text" id="study-search" oninput="filterStudyTable()" placeholder="Buscar por nombre (ej. Anáfora), definición o palabra del ejemplo..." class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                    <button id="clear-search-btn" onclick="clearStudySearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600" title="Limpiar búsqueda">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-1">Clasificación:</span>
+                    <button onclick="setStudyFilter('all')" id="filter-all" class="study-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition">
+                        Todas (32)
+                    </button>
+                    <button onclick="setStudyFilter('diccion')" id="filter-diccion" class="study-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Figuras de dicción (15)
+                    </button>
+                    <button onclick="setStudyFilter('pensamiento')" id="filter-pensamiento" class="study-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Figuras de pensamiento (17)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results counter -->
+            <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                <span id="study-count-label">Mostrando 32 de 32 figuras retóricas</span>
+                <span class="hidden sm:inline">Consejo: Usa el buscador para comparar figuras parecidas (ej. Anadiplosis vs Epanadiplosis)</span>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="hidden lg:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                            <th class="py-4 px-5 w-1/5">Figura Retórica</th>
+                            <th class="py-4 px-5 w-1/4">Explicación / Definición</th>
+                            <th class="py-4 px-5 w-1/4">Pregunta Clave (Truco PAU)</th>
+                            <th class="py-4 px-5 w-1/3">Ejemplos y Análisis</th>
+                        </tr>
+                    </thead>
+                    <tbody id="study-table-body" class="divide-y divide-slate-200 text-sm">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile & Tablet Cards View -->
+            <div id="study-cards-container" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="study-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">No se encontraron figuras retóricas</h3>
+                <p class="text-sm text-slate-500">Prueba con otro término de búsqueda o restablece los filtros.</p>
+                <button onclick="clearStudySearch(); setStudyFilter('all');" class="mt-2 px-4 py-2 bg-indigo-600 text-white text-xs font-semibold rounded-xl hover:bg-indigo-700 transition">
+                    Ver las 32 figuras
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 2: TEST DE OPCIÓN MÚLTIPLE (60 PREGUNTAS)         -->
+        <!-- ========================================================= -->
+        <section id="section-test" class="hidden fade-in space-y-6">
+            <!-- Top Control & Score Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Test de Opción Múltiple (60 Preguntas)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Identifica la figura retórica presente en cada verso u oración entre 4 opciones.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="shuffleTestQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Barajar orden de las preguntas">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Barajar</span>
+                        </button>
+                        <button id="btn-test-retry-wrong" onclick="startTestWrongOnly()" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <span>Repasar falladas (<span id="test-wrong-count-btn">0</span>)</span>
+                        </button>
+                        <button onclick="resetTest()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
+                            Reiniciar todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress & Stats -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between text-xs font-semibold gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-slate-700">Progreso: <span id="test-progress-text" class="text-indigo-700">0 / 60</span></span>
+                            <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                ✓ Aciertos: <span id="test-score-correct">0</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                                ✕ Fallos: <span id="test-score-wrong">0</span>
+                            </span>
+                        </div>
+                        <span id="test-mode-badge" class="text-slate-500">Modo: Banco completo (60 preguntas)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="test-progress-bar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card Container -->
+            <div id="test-card-wrapper" class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                    <!-- Card Header -->
+                    <div class="bg-slate-50 px-5 sm:px-8 py-4 border-b border-slate-200 flex items-center justify-between">
+                        <span id="test-q-number" class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">
+                            Pregunta 1 de 60
+                        </span>
+                        <span id="test-q-status" class="text-xs font-medium text-slate-400">
+                            Sin responder
+                        </span>
+                    </div>
+
+                    <!-- Quote / Example -->
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div class="bg-cream border-l-4 border-indigo-600 rounded-r-xl p-5 sm:p-6">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Analiza el siguiente fragmento u oración:</p>
+                            <blockquote id="test-q-text" class="literary-quote text-lg sm:text-xl text-slate-900 leading-relaxed whitespace-pre-line font-medium">
+                                <!-- Text injected by JS -->
+                            </blockquote>
+                            <p id="test-q-author" class="text-xs text-slate-500 mt-3 italic font-medium">
+                                <!-- Author injected by JS -->
+                            </p>
+                        </div>
+
+                        <!-- 4 Options Grid -->
+                        <div id="test-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Buttons injected by JS -->
+                        </div>
+
+                        <!-- Immediate Feedback Box -->
+                        <div id="test-feedback-box" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-1.5 fade-in">
+                            <div class="flex items-center gap-2 font-bold text-base" id="test-feedback-title"></div>
+                            <p id="test-feedback-explanation" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Navigation -->
+                    <div class="bg-slate-50 px-5 sm:px-8 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <button id="test-prev-btn" onclick="prevTestQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Anterior</span>
+                        </button>
+
+                        <button onclick="toggleTestNavigator()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">
+                            Mapa de preguntas ▾
+                        </button>
+
+                        <button id="test-next-btn" onclick="nextTestQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm transition flex items-center gap-1.5">
+                            <span id="test-next-label">Siguiente</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Collapsible Question Grid Navigator -->
+                <div id="test-navigator-panel" class="hidden mt-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Navegación rápida (60 preguntas)</span>
+                        <div class="flex items-center gap-3 text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Acierto</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Fallo</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Pendiente</span>
+                        </div>
+                    </div>
+                    <div id="test-navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5">
+                        <!-- Numbers 1..60 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Summary Screen (Hidden until finished or requested) -->
+            <div id="test-summary-card" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 text-center space-y-6 fade-in">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto text-3xl font-bold">
+                    🎓
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-bold text-slate-900">¡Has completado el Test!</h3>
+                    <p class="text-sm text-slate-600">Este es el resumen de tu rendimiento sobre las 32 figuras retóricas de la PAU.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div id="summary-test-total" class="text-2xl font-extrabold text-slate-800">60</div>
+                        <div class="text-xs text-slate-500 font-medium mt-1">Respondidas</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <div id="summary-test-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+                        <div class="text-xs text-emerald-700 font-medium mt-1">Aciertos</div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
+                        <div id="summary-test-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+                        <div class="text-xs text-rose-700 font-medium mt-1">Fallos</div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
+                    <p class="text-sm font-semibold text-indigo-900">Nota estimada: <span id="summary-test-grade" class="text-lg font-extrabold">0.0 / 10</span></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="summary-retry-wrong-btn" onclick="startTestWrongOnly()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition">
+                        Repasar solo las falladas
+                    </button>
+                    <button onclick="resetTest()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                        Volver a empezar (60)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN 3: PRÁCTICA ESCRITA AUTOCORRECTIVA (60 PREGUNTAS) -->
+        <!-- ========================================================= -->
+        <section id="section-escritura" class="hidden fade-in space-y-6">
+            <!-- Top Control & Score Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Práctica Escrita Autocorrectiva (60 Ejercicios)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Escribe el nombre exacto de la figura retórica. Usa el sistema de pistas progresivas si necesitas ayuda.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="shuffleWriteQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Barajar</span>
+                        </button>
+                        <button id="btn-write-retry-wrong" onclick="startWriteWrongOnly()" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                            <span>Repasar falladas (<span id="write-wrong-count-btn">0</span>)</span>
+                        </button>
+                        <button onclick="resetWrite()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">
+                            Reiniciar todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress & Stats -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between text-xs font-semibold gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-slate-700">Progreso: <span id="write-progress-text" class="text-indigo-700">0 / 60</span></span>
+                            <span class="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                ✓ Aciertos: <span id="write-score-correct">0</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1 text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                                ✕ Fallos: <span id="write-score-wrong">0</span>
+                            </span>
+                        </div>
+                        <span id="write-mode-badge" class="text-slate-500">Tolerante a tildes y mayúsculas</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="write-progress-bar" class="h-full bg-indigo-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Exercise Card -->
+            <div id="write-card-wrapper" class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                    <!-- Header -->
+                    <div class="bg-slate-50 px-5 sm:px-8 py-4 border-b border-slate-200 flex items-center justify-between">
+                        <span id="write-q-number" class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">
+                            Ejercicio 1 de 60
+                        </span>
+                        <button id="write-hint-btn" onclick="revealNextWriteHint()" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold flex items-center gap-1.5 transition shadow-xs">
+                            <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"></path></svg>
+                            <span id="write-hint-btn-label">Pedir ayuda / Pista (0/2)</span>
+                        </button>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <!-- Quote -->
+                        <div class="bg-cream border-l-4 border-indigo-600 rounded-r-xl p-5 sm:p-6">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">¿Qué figura retórica predomina en este texto?</p>
+                            <blockquote id="write-q-text" class="literary-quote text-lg sm:text-xl text-slate-900 leading-relaxed whitespace-pre-line font-medium">
+                                <!-- Text injected by JS -->
+                            </blockquote>
+                            <p id="write-q-author" class="text-xs text-slate-500 mt-3 italic font-medium">
+                                <!-- Author injected by JS -->
+                            </p>
+                        </div>
+
+                        <!-- Progressive Hints Panel -->
+                        <div id="write-hints-container" class="hidden space-y-2.5 fade-in">
+                            <div id="write-hint-1" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+                                <div class="font-bold text-xs uppercase tracking-wider text-amber-700 mb-1">💡 Pista 1 · Definición del recurso</div>
+                                <p id="write-hint-1-text" class="leading-relaxed"></p>
+                            </div>
+                            <div id="write-hint-2" class="hidden bg-amber-50/90 border border-amber-300 rounded-xl p-4 text-sm text-amber-950">
+                                <div class="font-bold text-xs uppercase tracking-wider text-amber-800 mb-1">🔍 Pista 2 · Clave de identificación e inicial</div>
+                                <p id="write-hint-2-text" class="leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <!-- Input Form -->
+                        <form id="write-form" onsubmit="handleWriteSubmit(event)" class="space-y-3">
+                            <label for="write-answer-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                                Escribe el nombre de la figura retórica:
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="write-answer-input" autocomplete="off" spellcheck="false" placeholder="Ej. Metáfora, Hipérbaton, Anadiplosis..." class="flex-grow px-4 py-3 rounded-xl border-2 border-slate-200 text-base font-medium text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 transition disabled:bg-slate-100 disabled:text-slate-500">
+                                <button type="submit" id="write-submit-btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition shrink-0 disabled:opacity-50 disabled:pointer-events-none">
+                                    Comprobar
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Feedback Box -->
+                        <div id="write-feedback-box" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-2 fade-in">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 font-bold text-base" id="write-feedback-title"></div>
+                            </div>
+                            <p id="write-feedback-correct-answer" class="font-semibold text-slate-900"></p>
+                            <p id="write-feedback-explanation" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Navigation -->
+                    <div class="bg-slate-50 px-5 sm:px-8 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <button id="write-prev-btn" onclick="prevWriteQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Anterior</span>
+                        </button>
+
+                        <button onclick="toggleWriteNavigator()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">
+                            Mapa de ejercicios ▾
+                        </button>
+
+                        <button id="write-next-btn" onclick="nextWriteQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm transition flex items-center gap-1.5">
+                            <span id="write-next-label">Siguiente</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Collapsible Exercise Grid Navigator -->
+                <div id="write-navigator-panel" class="hidden mt-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Navegación rápida (60 ejercicios)</span>
+                        <div class="flex items-center gap-3 text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Acierto</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Fallo</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Pendiente</span>
+                        </div>
+                    </div>
+                    <div id="write-navigator-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5">
+                        <!-- Numbers 1..60 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Summary Screen for Writing -->
+            <div id="write-summary-card" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 text-center space-y-6 fade-in">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl font-bold">
+                    ✍️
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-2xl font-bold text-slate-900">¡Práctica Escrita Completada!</h3>
+                    <p class="text-sm text-slate-600">Has repasado activamente las 32 figuras retóricas escribiendo su nombre sin opciones.</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div id="summary-write-total" class="text-2xl font-extrabold text-slate-800">60</div>
+                        <div class="text-xs text-slate-500 font-medium mt-1">Completados</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+                        <div id="summary-write-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+                        <div class="text-xs text-emerald-700 font-medium mt-1">Aciertos</div>
+                    </div>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
+                        <div id="summary-write-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+                        <div class="text-xs text-rose-700 font-medium mt-1">Fallos</div>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-50/70 rounded-xl p-4 border border-indigo-100">
+                    <p class="text-sm font-semibold text-indigo-900">Nota estimada: <span id="summary-write-grade" class="text-lg font-extrabold">0.0 / 10</span></p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="summary-write-retry-wrong-btn" onclick="startWriteWrongOnly()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition">
+                        Repasar solo los fallados
+                    </button>
+                    <button onclick="resetWrite()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+                        Volver a empezar (60)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Material de estudio basado en las 32 figuras retóricas oficiales de las orientaciones de la PAU.</p>
+            <p class="font-medium text-slate-600">Literatura Castellana · Bachillerato</p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. BASE DE DATOS OFICIAL DE LAS 32 FIGURAS RETÓRICAS (EXACTAS DE LAS FOTOS)
+        // =========================================================================
+        const FIGURES_DB = [
+            {
+                id: "aliteracion",
+                name: "Aliteración",
+                aliases: ["aliteracion", "aliteración"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de determinados sonidos (vocales o consonantes) en una misma frase o verso para producir un efecto expresivo o sonoro.",
+                keyQuestion: "¿Se repite el mismo sonido muchas veces en pocas palabras buscando un efecto acústico?",
+                exampleHTML: "«<u>S</u>i he <u>s</u>egado la<u>s</u> <u>s</u>ombra<u>s</u> en <u>s</u>ilencio.» <span class='text-xs text-slate-500 block mt-1'>— Blas de Otero (Repetición del sonido /s/ que evoca el silencio o el corte).</span>",
+                hintClue: "Fíjate en la repetición insistente de un mismo fonema o letra a lo largo del verso."
+            },
+            {
+                id: "anadiplosis",
+                name: "Anadiplosis",
+                aliases: ["anadiplosis"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma palabra (o grupo de palabras) al final de una frase o verso y al principio de la siguiente.",
+                keyQuestion: "¿La palabra con la que termina un verso o frase es exactamente la que abre el siguiente?",
+                exampleHTML: "«Todo pasa y todo queda, / pero lo nuestro es <u>pasar</u>, / <u>pasar</u> haciendo <u>caminos</u>, / <u>caminos</u> sobre la mar.» <span class='text-xs text-slate-500 block mt-1'>— Antonio Machado</span>",
+                hintClue: "Observa el encadenamiento: el final de un verso se repite justo al inicio del verso siguiente."
+            },
+            {
+                id: "anafora",
+                name: "Anáfora",
+                aliases: ["anafora", "anáfora"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma palabra o secuencia de palabras al principio de varios versos o frases consecutivas.",
+                keyQuestion: "¿Varias frases o versos seguidos empiezan exactamente con las mismas palabras?",
+                exampleHTML: "«<u>No perdono</u> a la muerte enamorada, / <u>no perdono</u> a la vida desatenta, / <u>no perdono</u> a la tierra ni a la nada.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández</span>",
+                hintClue: "Mira las primeras palabras de cada verso o cláusula: se repiten en bloque al inicio."
+            },
+            {
+                id: "antitesis",
+                name: "Antítesis",
+                aliases: ["antitesis", "antítesis"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Se produce cuando aparecen palabras o ideas contrarias o de significado opuesto en un mismo texto o enunciado.",
+                keyQuestion: "¿Se enfrentan dos palabras o ideas opuestas dentro de la oración sin formar un absurdo lógico?",
+                exampleHTML: "«No perdono a la <u>muerte</u> enamorada, / no perdono a la <u>vida</u> desatenta...» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández (Contraposición entre muerte y vida).</span>",
+                hintClue: "Busca dos términos antónimos o ideas claramente opuestas que aparecen contrapuestos en el texto."
+            },
+            {
+                id: "apostrofe",
+                name: "Apóstrofe",
+                aliases: ["apostrofe", "apóstrofe"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Apelación directa y vehemente a la persona (presente o ausente) o elemento de la naturaleza/abstracción a la que está dirigido el discurso.",
+                keyQuestion: "¿El hablante se dirige directamente (en segunda persona o vocativo) a alguien o a algo inanimado?",
+                exampleHTML: "«<u>Río Duero, río Duero</u>, / nadie a acompañarte baja, / nadie se detiene a oír / tu eterna estrofa de agua.» <span class='text-xs text-slate-500 block mt-1'>— Gerardo Diego</span>",
+                hintClue: "Identifica un vocativo o llamada directa en segunda persona hacia un ser, objeto o elemento natural."
+            },
+            {
+                id: "asindeton",
+                name: "Asíndeton",
+                aliases: ["asindeton", "asíndeton"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Enumeración o sucesión de elementos en la que se suprimen las conjunciones coordinantes (especialmente 'y') para dar rapidez o dinamismo.",
+                keyQuestion: "¿Hay una enumeración rápida separada solo por comas, omitiendo incluso la conjunción final?",
+                exampleHTML: "«Día, noche, ponientes, madrugadas, espacios, / ondas nuevas, antiguas, fugitivas, perpetuas, / mar o tierra, navío, lecho, pluma, cristal...» <span class='text-xs text-slate-500 block mt-1'>— Vicente Aleixandre</span>",
+                hintClue: "Fíjate en la ausencia total de nexos o conjunciones (como 'y') entre elementos coordinados."
+            },
+            {
+                id: "enumeracion",
+                name: "Enumeración",
+                aliases: ["enumeracion", "enumeración"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Consiste en ofrecer una lista o serie acumulada de elementos que pertenecen a una misma categoría gramatical o funcional.",
+                keyQuestion: "¿Se presenta una lista ordenada de sustantivos, adjetivos o acciones relacionados entre sí?",
+                exampleHTML: "«Y en el corredor se agrupan, bajo la luz de una candileja, <u>pipas, chalinas y melenas</u> del modernismo.» <span class='text-xs text-slate-500 block mt-1'>— Ramón María del Valle-Inclán</span>",
+                hintClue: "Observa la acumulación sucesiva de elementos de la misma categoría para describir un conjunto."
+            },
+            {
+                id: "epanadiplosis",
+                name: "Epanadiplosis",
+                aliases: ["epanadiplosis"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma palabra (o expresión) al principio y al final de un mismo verso u oración.",
+                keyQuestion: "¿El verso o la frase empieza y termina exactamente con la misma palabra?",
+                exampleHTML: "«<u>Palabras</u> de amor, <u>palabras</u>.» <span class='text-xs text-slate-500 block mt-1'>— Gerardo Diego (Empieza y cierra el mismo verso con 'palabras').</span>",
+                hintClue: "Compara la primera y la última palabra del mismo verso o enunciado: son idénticas."
+            },
+            {
+                id: "epifora",
+                name: "Epífora",
+                aliases: ["epifora", "epífora"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una o más palabras al final de varias secuencias, frases o versos consecutivos.",
+                keyQuestion: "¿Varios versos o frases seguidas acaban exactamente con la misma palabra?",
+                exampleHTML: "«No duerme <u>nadie</u> por el cielo. Nadie, <u>nadie</u>. / No duerme <u>nadie</u>.» <span class='text-xs text-slate-500 block mt-1'>— Federico García Lorca</span>",
+                hintClue: "Es lo opuesto a la anáfora: mira el cierre o final de los versos u oraciones."
+            },
+            {
+                id: "epiteto",
+                name: "Epíteto",
+                aliases: ["epiteto", "epíteto"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Adjetivo que expresa una cualidad inherente, propia o sobreentendida del sustantivo al que acompaña, con valor estético.",
+                keyQuestion: "¿El adjetivo destaca una característica que ya sabemos que pertenece por naturaleza al sustantivo?",
+                exampleHTML: "«En una <u>noche oscura</u> / con ansias en amores inflamada.» <span class='text-xs text-slate-500 block mt-1'>— San Juan de la Cruz (La oscuridad es propia de la noche).</span>",
+                hintClue: "Busca un adjetivo explicativo cuya cualidad ya está implícita en el nombre (ej. nieve blanca)."
+            },
+            {
+                id: "eufemismo",
+                name: "Eufemismo",
+                aliases: ["eufemismo"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Aludir a un referente que puede resultar desagradable, tabú o vulgar mediante una palabra o expresión más suave y menos ofensiva.",
+                keyQuestion: "¿Se evita nombrar directamente una realidad dura, escatológica o tabú usando un rodeo decoroso?",
+                exampleHTML: "«—¿A dónde va usted, Don Latino? / —A <u>cambiar el agua de las aceitunas</u>.» <span class='text-xs text-slate-500 block mt-1'>— Valle-Inclán (Para evitar decir 'orinar').</span>",
+                hintClue: "Detecta una expresión suave o indirecta que sustituye a una palabra malsonante o incómoda."
+            },
+            {
+                id: "hipalage",
+                name: "Hipálage",
+                aliases: ["hipalage", "hipálage"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Transferir o atribuir una característica o adjetivo propio de un sustantivo a otro sustantivo diferente que aparece en el mismo contexto.",
+                keyQuestion: "¿El adjetivo parece gramaticalmente unido a un objeto, pero lógicamente corresponde a otro sujeto cercano?",
+                exampleHTML: "«A las <u>desalentadas amapolas</u> / daré tu corazón por alimento.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández (El desaliento es del poeta, no de las amapolas).</span>",
+                hintClue: "Observa un adjetivo desplazado: califica a un objeto cuando en realidad describe el estado de una persona."
+            },
+            {
+                id: "hiperbaton",
+                name: "Hipérbaton",
+                aliases: ["hiperbaton", "hipérbaton"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Alteración del orden sintáctico habitual o lógico de las palabras en la oración para producir efectos estéticos o de relieve.",
+                keyQuestion: "¿Están desordenados los elementos de la frase respecto al orden normal (Sujeto + Verbo + Complementos)?",
+                exampleHTML: "«<u>El dulce lamentar</u> de dos pastores, / Salicio juntamente y Nemoroso, / <u>he de contar</u>, sus quejas imitando.» <span class='text-xs text-slate-500 block mt-1'>— Garcilaso de la Vega</span>",
+                hintClue: "Intenta reordenar la frase de forma natural: notarás que el complemento directo o el verbo están invertidos."
+            },
+            {
+                id: "hiperbole",
+                name: "Hipérbole",
+                aliases: ["hiperbole", "hipérbole"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Exageración evidente y desmesurada de la realidad que se está describiendo o de los sentimientos expresados.",
+                keyQuestion: "¿Se exagera una acción, tamaño o sentimiento hasta un punto literalmente imposible o increíble?",
+                exampleHTML: "«Tanto dolor se agrupa en mi costado / <u>que por doler me duele hasta el aliento</u>.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández</span>",
+                hintClue: "Busca una deformación exagerada por exceso o por defecto para intensificar la expresión."
+            },
+            {
+                id: "interrogacion_retorica",
+                name: "Interrogación retórica",
+                aliases: ["interrogacion retorica", "interrogación retórica"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Consiste en formular una pregunta sin esperar respuesta, con la intención de provocar la reflexión, afirmar algo o emocionar al receptor.",
+                keyQuestion: "¿Aparece una pregunta cuya respuesta es obvia o no busca información sino enfatizar un sentimiento?",
+                exampleHTML: "«¿Temes que se te sequen los grandes rosales del día, / las tristes azucenas letales de tus noches?» <span class='text-xs text-slate-500 block mt-1'>— Dámaso Alonso</span>",
+                hintClue: "Fíjate en los signos de interrogación utilizados como recurso expresivo sin esperar contestación."
+            },
+            {
+                id: "ironia",
+                name: "Ironía",
+                aliases: ["ironia", "ironía"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Expresar alguna cosa dando a entender precisamente la contraria, deducible por el contexto, el tono o la situación.",
+                keyQuestion: "¿El emisor dice algo aparentemente positivo o neutro cuando el contexto demuestra que piensa lo opuesto?",
+                exampleHTML: "«Pues en este tiempo estaba en mi prosperidad y en la cumbre de toda buena fortuna.» <span class='text-xs text-slate-500 block mt-1'>— Lazarillo de Tormes (Cuando en realidad vive deshonrado).</span>",
+                hintClue: "Contrasta el significado literal de las palabras con la realidad contextual: significan justo lo contrario."
+            },
+            {
+                id: "litote",
+                name: "Lítote o atenuación",
+                aliases: ["litote", "lítote", "atenuacion", "atenuación", "litote o atenuacion", "lítote o atenuación"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Afirmar algo atenuándolo mediante la negación de lo contrario (o rebajando la intensidad de lo que se quiere decir).",
+                keyQuestion: "¿Se utiliza una negación ('no es...', 'falto de...') para afirmar de forma suavizada la cualidad opuesta?",
+                exampleHTML: "«Y le mató, triste y pequeño, / <u>falto de luz, falto de fe</u>...» <span class='text-xs text-slate-500 block mt-1'>— Rubén Darío (Para decir que estaba en tinieblas y desesperado).</span>",
+                hintClue: "Busca una estructura negativa que suaviza una afirmación (ej. 'no estuvo nada mal' = estuvo muy bien)."
+            },
+            {
+                id: "metafora",
+                name: "Metáfora",
+                aliases: ["metafora", "metáfora"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Asociación o identificación entre dos elementos de la realidad (uno real y otro imaginario) basada en una semejanza subjetiva, sin nexo comparativo.",
+                keyQuestion: "¿Se identifica un término real con uno imaginario ('A es B' o solo 'B') sin usar nexos como 'como'?",
+                exampleHTML: "«Empecé a seguir —<u>una gota entre la corriente</u>— el rumbo de la masa humana...» <span class='text-xs text-slate-500 block mt-1'>— Carmen Laforet (Identifica a la protagonista con una gota).</span>",
+                hintClue: "Comprueba si un elemento se transforma o identifica directamente con otro por parecido, sin 'como'."
+            },
+            {
+                id: "metonimia",
+                name: "Metonimia",
+                aliases: ["metonimia"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Sustitución de un término por otro basándose en relaciones objetivas de contigüidad o causalidad (causa-efecto, autor-obra, materia-objeto, continente-contenido).",
+                keyQuestion: "¿Se nombra una cosa con el nombre de otra con la que guarda relación real (autor, material, recipiente)?",
+                exampleHTML: "«Téngase su tesoro / los que de un falso <u>leño</u> se confían.» <span class='text-xs text-slate-500 block mt-1'>— Fray Luis de León ('Leño' por barco, la materia por el objeto).</span>",
+                hintClue: "No hay parecido físico como en la metáfora, sino una relación real de contigüidad (ej. tomar una copa)."
+            },
+            {
+                id: "oximoron",
+                name: "Oxímoron",
+                aliases: ["oximoron", "oxímoron"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Tipo de antítesis que consiste en unir dos palabras o conceptos de significado opuesto en un mismo sintagma (normalmente sustantivo + adjetivo).",
+                keyQuestion: "¿Aparecen dos términos contradictorios pegados el uno al otro dentro del mismo grupo nominal?",
+                exampleHTML: "«En esa región donde el amor, <u>ángel terrible</u>, / no esconda como acero / en mi pecho su ala.» <span class='text-xs text-slate-500 block mt-1'>— Luis Cernuda ('Ángel' y 'terrible' chocan en el mismo sintagma).</span>",
+                hintClue: "Busca dos palabras contiguas que se contradicen directamente (ej. 'silencio atronador', 'fuego helado')."
+            },
+            {
+                id: "paradoja",
+                name: "Paradoja",
+                aliases: ["paradoja"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Expresión de una idea aparentemente absurda o inconcebible por contradictoria, pero que encierra un sentido profundo o verdadero al reflexionar.",
+                keyQuestion: "¿La oración entera plantea una situación lógicamente imposible que esconde una verdad poética?",
+                exampleHTML: "«El alma tenías / tan clara y abierta, / que yo nunca pude / entrarme en tu alma.» <span class='text-xs text-slate-500 block mt-1'>— Pedro Salinas</span>",
+                hintClue: "A diferencia del oxímoron (dos palabras pegadas), aquí es toda una idea o frase la que resulta contradictoria."
+            },
+            {
+                id: "paralelismo",
+                name: "Paralelismo",
+                aliases: ["paralelismo"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma estructura sintáctica (o muy semejante) en dos o más versos u oraciones consecutivas.",
+                keyQuestion: "¿Dos o más versos seguidos calcan exactamente el mismo esquema gramatical?",
+                exampleHTML: "«No perdono <u>a la muerte enamorada</u>, / no perdono <u>a la vida desatenta</u>, / no perdono <u>a la tierra ni a la nada</u>.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández</span>",
+                hintClue: "Analiza la estructura sintáctica de los versos: mantienen el mismo orden de categorías gramaticales."
+            },
+            {
+                id: "paronomasia",
+                name: "Paronomasia",
+                aliases: ["paronomasia"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Empleo cercano de dos palabras con sonido muy semejante pero cuyo significado no tiene nada que ver, creando un juego fónico.",
+                keyQuestion: "¿Aparecen cerca dos palabras que suenan casi igual (solo cambia una o dos letras) pero significan cosas distintas?",
+                exampleHTML: "«Ciego que apuntas y atinas, / caduco dios, y rapaz, / <u>vendado</u> que me has <u>vendido</u>.» <span class='text-xs text-slate-500 block mt-1'>— Luis de Góngora</span>",
+                hintClue: "Fíjate en dos palabras parónimas (parecidas al oído) que crean un juego de ingenio."
+            },
+            {
+                id: "personificacion",
+                name: "Personificación",
+                aliases: ["personificacion", "personificación"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Atribuir características, sentimientos o acciones propias de los seres humanos a objetos inanimados, animales o ideas abstractas.",
+                keyQuestion: "¿Un objeto, animal o elemento de la naturaleza habla, siente o actúa como una persona?",
+                exampleHTML: "«Tú, <u>viejo Duero, sonríes</u> / entre tus barbas de plata...» <span class='text-xs text-slate-500 block mt-1'>— Gerardo Diego (El río sonríe como un anciano).</span>",
+                hintClue: "Busca un verbo o rasgo exclusivamente humano aplicado a algo que no es una persona."
+            },
+            {
+                id: "pleonasmo",
+                name: "Pleonasmo",
+                aliases: ["pleonasmo"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Expresión redundante de una idea mediante palabras innecesarias para el sentido lógico, pero que en literatura intensifican la expresión.",
+                keyQuestion: "¿Sobra alguna palabra porque su significado ya está totalmente incluido en el verbo o sustantivo?",
+                exampleHTML: "«Que quise <u>subir arriba</u> / pero <u>bajé tan abajo</u>...» <span class='text-xs text-slate-500 block mt-1'>— Anónimo</span>",
+                hintClue: "Detecta una redundancia expresiva intencionada (como 'llorar de los ojos' o 'subir arriba')."
+            },
+            {
+                id: "poliptoton",
+                name: "Políptoton",
+                aliases: ["poliptoton", "políptoton"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma palabra (misma raíz léxica) empleada con flexiones o accidentes gramaticales diferentes (tiempo, persona, género, número).",
+                keyQuestion: "¿Se repite la misma palabra cambiando su terminación gramatical (ej. verbo conjugado en distintas formas)?",
+                exampleHTML: "«Tanto <u>dolor</u> se agrupa en mi costado / que por <u>doler</u> me <u>duele</u> hasta el aliento.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández</span>",
+                hintClue: "Observa cómo una misma raíz léxica reaparece con distintas flexiones (sustantivo, infinitivo, conjugación)."
+            },
+            {
+                id: "polisindeton",
+                name: "Polisíndeton",
+                aliases: ["polisindeton", "polisíndeton"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Empleo repetido e innecesario de conjunciones (como 'y', 'ni', 'o') para unir los diferentes elementos de una enumeración.",
+                keyQuestion: "¿Se repite la misma conjunción entre todos los elementos donde normalmente bastaría una coma?",
+                exampleHTML: "«Quiero minar la tierra hasta encontrarte / <u>y</u> besarte la noble calavera / <u>y</u> desamordazarte <u>y</u> regresarte.» <span class='text-xs text-slate-500 block mt-1'>— Miguel Hernández</span>",
+                hintClue: "Fíjate en la multiplicación de conjunciones ('y... y... y...') que ralentiza el ritmo del texto."
+            },
+            {
+                id: "quiasmo",
+                name: "Quiasmo",
+                aliases: ["quiasmo"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Repetición de una misma estructura sintáctica o de palabras en dos oraciones o versos invirtiendo el orden de los elementos (esquema A-B / B-A).",
+                keyQuestion: "¿Se cruzan los elementos en espejo (A-B / B-A) entre dos mitades de la frase o verso?",
+                exampleHTML: "«<u>Fue sueño ayer</u>, <u>mañana será tierra</u>.» <span class='text-xs text-slate-500 block mt-1'>— Francisco de Quevedo (Verbo+Sust.+Adv. / Adv.+Verbo+Sust.).</span>",
+                hintClue: "Traza una cruz (X) entre las dos partes de la oración: el orden de la primera se invierte en la segunda."
+            },
+            {
+                id: "simil",
+                name: "Símil o comparación",
+                aliases: ["simil", "símil", "comparacion", "comparación", "simil o comparacion", "símil o comparación"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Asociación o comparación expresa entre dos elementos de la realidad mediante un nexo explícito (como, igual que, parece, semejante a, cual...).",
+                keyQuestion: "¿Se comparan dos realidades usando explícitamente la palabra 'como' u otro nexo comparativo?",
+                exampleHTML: "«...parecen humear las yertas ramas / <u>como un glauco vapor</u> —las nuevas hojas—...» <span class='text-xs text-slate-500 block mt-1'>— Antonio Machado</span>",
+                hintClue: "Busca un nexo comparativo explícito ('como', 'cual', 'parece', 'semejante a') uniendo dos términos."
+            },
+            {
+                id: "sinecdoque",
+                name: "Sinécdoque",
+                aliases: ["sinecdoque", "sinécdoque"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Tipo de metonimia en el que la relación de significado es de inclusión: se nombra la parte por el todo, el todo por la parte, el singular por el plural, etc.",
+                keyQuestion: "¿Se menciona una parte física por el conjunto completo al que pertenece (o viceversa)?",
+                exampleHTML: "«Todo en aquella mujer parecía horrible y desastrado, hasta la verdosa <u>dentadura que me sonreía</u>.» <span class='text-xs text-slate-500 block mt-1'>— Carmen Laforet (La dentadura por toda la persona).</span>",
+                hintClue: "Verifica si existe una relación cuantitativa de inclusión (parte/todo, todo/parte, singular/plural)."
+            },
+            {
+                id: "sinestesia",
+                name: "Sinestesia",
+                aliases: ["sinestesia"],
+                category: "pensamiento",
+                categoryLabel: "Figura de pensamiento",
+                definition: "Consiste en asociar un elemento con otro que pertenece a un ámbito de percepción sensorial diferente (mezcla de sentidos: vista, oído, gusto, olfato, tacto).",
+                keyQuestion: "¿Se atribuye a un sentido (ej. oído) una cualidad que pertenece a otro sentido distinto (ej. gusto o color)?",
+                exampleHTML: "«Rechinó en la vieja cancela mi llave; / con <u>agrio ruido</u> abriose la puerta...» <span class='text-xs text-slate-500 block mt-1'>— Antonio Machado (Mezcla gusto 'agrio' con oído 'ruido').</span>",
+                hintClue: "Identifica el cruce de dos sentidos corporales distintos en una misma expresión."
+            },
+            {
+                id: "zeugma",
+                name: "Zeugma",
+                aliases: ["zeugma"],
+                category: "diccion",
+                categoryLabel: "Figura de dicción",
+                definition: "Elisión u omisión de una palabra (normalmente un verbo o adjetivo) que ya ha aparecido antes y se sobreentiende en los demás elementos de la oración.",
+                keyQuestion: "¿Falta un verbo ya mencionado en la primera parte de la frase que debemos sobreentender en la segunda?",
+                exampleHTML: "«Del irado <u>es de apartar</u> por poco tiempo, / del enemigo [se sobreentiende: es de apartar] por mucho.» <span class='text-xs text-slate-500 block mt-1'>— Fernando de Rojas</span>",
+                hintClue: "Fíjate en la coma que sustituye a un verbo ya expresado anteriormente para evitar repetirlo."
+            }
+        ];
+
+        // =========================================================================
+        // 2. BANCO DE 60 PREGUNTAS PARA EL TEST DE OPCIÓN MÚLTIPLE
+        // =========================================================================
+        const TEST_QUESTIONS = [
+            {
+                id: 1,
+                text: "«En el silencio sólo se escuchaba\nun susurro de abejas que sonaba.»",
+                author: "Garcilaso de la Vega",
+                correctId: "aliteracion",
+                options: ["aliteracion", "onomatopeya_no", "sinestesia", "paranomasia_no"],
+                optionIds: ["aliteracion", "sinestesia", "paronomasia", "anafora"],
+                explanation: "Es una Aliteración: la repetición insistente del sonido /s/ imita el zumbido suave de las abejas."
+            },
+            {
+                id: 2,
+                text: "«Tres tristes tigres tragaban trigo en un trigal.»",
+                author: "Trabalenguas popular",
+                optionIds: ["aliteracion", "pleonasmo", "poliptoton", "hiperbaton"],
+                explanation: "Es una Aliteración por la repetición reiterada de los grupos consonánticos /tr/ y /t/."
+            },
+            {
+                id: 3,
+                text: "«Oye el sordomudo ruido de las aguas,\naguas que bajan turbias por el monte.»",
+                author: "Ejemplo literario",
+                optionIds: ["anadiplosis", "epanadiplosis", "epifora", "anafora"],
+                explanation: "Es Anadiplosis porque la palabra 'aguas' cierra el primer verso e inicia inmediatamente el segundo."
+            },
+            {
+                id: 4,
+                text: "«Nadie ama solamente un corazón:\nun corazón no sirve sin un cuerpo.»",
+                author: "Jaime Sabines",
+                optionIds: ["anadiplosis", "quiasmo", "zeugma", "paralelismo"],
+                explanation: "Es Anadiplosis: 'un corazón' aparece al final del primer verso y se repite al comienzo del siguiente."
+            },
+            {
+                id: 5,
+                text: "«Temprano levantó la muerte el vuelo,\ntemprano madrugó la madrugada,\ntemprano estás rodando por el suelo.»",
+                author: "Miguel Hernández",
+                optionIds: ["anafora", "epifora", "anadiplosis", "polisindeton"],
+                explanation: "Es Anáfora por la repetición de la palabra 'temprano' al inicio de tres versos consecutivos."
+            },
+            {
+                id: 6,
+                text: "«Érase un hombre a una nariz pegado,\nérase una nariz superlativa,\nérase una nariz sayón y escriba.»",
+                author: "Francisco de Quevedo",
+                optionIds: ["anafora", "hiperbole", "epanadiplosis", "enumeracion"],
+                explanation: "Aunque hay exageración en el contenido, la estructura formal que marca el inicio repetido de cada verso ('Érase...') es una Anáfora."
+            },
+            {
+                id: 7,
+                text: "«Es tan corto el amor, y es tan largo el olvido.»",
+                author: "Pablo Neruda",
+                optionIds: ["antitesis", "oximoron", "paradoja", "ironia"],
+                explanation: "Es Antítesis porque contrapone dos parejas de conceptos opuestos (corto/largo y amor/olvido) en cláusulas separadas."
+            },
+            {
+                id: 8,
+                text: "«Cuando quiero llorar no lloro,\ny a veces lloro sin querer.»",
+                author: "Rubén Darío",
+                optionIds: ["antitesis", "litote", "pleonasmo", "sinestesia"],
+                explanation: "Es Antítesis por el contraste claro entre querer/no llorar y llorar/sin querer."
+            },
+            {
+                id: 9,
+                text: "«¡Oh muerte, muerte! ¡A cuántos privas de esta agradable compañía!»",
+                author: "Fernando de Rojas (La Celestina)",
+                optionIds: ["apostrofe", "interrogacion_retorica", "eufemismo", "metafora"],
+                explanation: "Es Apóstrofe porque el hablante dirige una invocación directa y vehemente a una entidad abstracta (la muerte)."
+            },
+            {
+                id: 10,
+                text: "«Para y óyeme, ¡oh Sol!, yo te saludo.»",
+                author: "José de Espronceda",
+                optionIds: ["apostrofe", "simil", "hipalage", "metonimia"],
+                explanation: "Es Apóstrofe: el poeta interpela directamente en segunda persona a un elemento de la naturaleza (el Sol)."
+            },
+            {
+                id: 11,
+                text: "«Acude, corre, vuela,\ntraspasa la alta sierra, ocupa el llano.»",
+                author: "Fray Luis de León",
+                optionIds: ["asindeton", "polisindeton", "zeugma", "quiasmo"],
+                explanation: "Es Asíndeton porque se omiten todas las conjunciones entre los verbos para acelerar el ritmo de la acción."
+            },
+            {
+                id: 12,
+                text: "«Llegué, vi, vencí.»",
+                author: "Julio César",
+                optionIds: ["asindeton", "pleonasmo", "epanadiplosis", "paronomasia"],
+                explanation: "Es Asíndeton: tres acciones sucesivas separadas únicamente por comas, sin nexo coordinante."
+            },
+            {
+                id: 13,
+                text: "«En tierra, en humo, en polvo, en sombra, en nada.»",
+                author: "Luis de Góngora",
+                optionIds: ["enumeracion", "hiperbaton", "oximoron", "apostrofe"],
+                explanation: "Es una Enumeración (en gradación descendente) que acumula sustantivos de la misma categoría gramatical."
+            },
+            {
+                id: 14,
+                text: "«Compramos pan, leche, fruta, queso y miel para la excursión.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["enumeracion", "polisindeton", "sinecdoque", "litote"],
+                explanation: "Es una Enumeración sencilla de sustantivos que pertenecen a un mismo campo o función."
+            },
+            {
+                id: 15,
+                text: "«Verde que te quiero verde.»",
+                author: "Federico García Lorca",
+                optionIds: ["epanadiplosis", "anadiplosis", "anafora", "epifora"],
+                explanation: "Es Epanadiplosis porque el verso comienza y termina exactamente con la misma palabra ('verde')."
+            },
+            {
+                id: 16,
+                text: "«Última amarra, cruje en ti mi ansiedad última.»",
+                author: "Pablo Neruda",
+                optionIds: ["epanadiplosis", "quiasmo", "poliptoton", "hiperbole"],
+                explanation: "Es Epanadiplosis: la palabra 'última' abre y cierra el mismo verso."
+            },
+            {
+                id: 17,
+                text: "«De padres ladrones, críanse con ladrones, estudian para ladrones.»",
+                author: "Miguel de Cervantes",
+                optionIds: ["epifora", "anafora", "anadiplosis", "zeugma"],
+                explanation: "Es Epífora porque las tres cláusulas consecutivas terminan exactamente con la misma palabra ('ladrones')."
+            },
+            {
+                id: 18,
+                text: "«Todo el universo está lleno del espíritu del mundo; se juzga todo según el espíritu del mundo.»",
+                author: "Ejemplo retórico",
+                optionIds: ["epifora", "epanadiplosis", "paralelismo", "paronomasia"],
+                explanation: "Es Epífora: repetición de la misma secuencia de palabras al final de dos oraciones seguidas."
+            },
+            {
+                id: 19,
+                text: "«Por ti la verde hierba, el fresco viento,\nel blanco lirio y colorada rosa\ny dulce primavera deseaba.»",
+                author: "Garcilaso de la Vega",
+                optionIds: ["epiteto", "hipalage", "sinestesia", "metafora"],
+                explanation: "Son Epítetos: 'verde' (hierba), 'blanca/o' (lirio), 'fresco' (viento) expresan cualidades inherentes de esos sustantivos."
+            },
+            {
+                id: 20,
+                text: "«La blanca nieve cubría las cumbres silenciosas.»",
+                author: "Ejemplo descriptivo",
+                optionIds: ["epiteto", "pleonasmo", "metonimia", "antitesis"],
+                explanation: "Es Epíteto porque 'blanca' destaca una cualidad natural y obvia de la nieve con intención estética."
+            },
+            {
+                id: 21,
+                text: "«Tras una larga enfermedad, el anciano pasó a mejor vida.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["eufemismo", "ironia", "litote", "hiperbole"],
+                explanation: "Es Eufemismo: se sustituye la palabra directa 'murió' por una expresión más suave y reconfortante."
+            },
+            {
+                id: 22,
+                text: "«El gobierno anunció un reajuste de plantilla en la empresa pública.»",
+                author: "Ejemplo periodístico",
+                optionIds: ["eufemismo", "metonimia", "sinecdoque", "paradoja"],
+                explanation: "Es Eufemismo para evitar decir directamente 'despidos masivos'."
+            },
+            {
+                id: 23,
+                text: "«El público llenaba las ruidosas gradas del estadio.»",
+                author: "Ejemplo literario",
+                optionIds: ["hipalage", "personificacion", "epiteto", "metonimia"],
+                explanation: "Es Hipálage: las gradas no hacen ruido por sí mismas; se transfiere a las gradas una cualidad del público."
+            },
+            {
+                id: 24,
+                text: "«El hombre caminaba con paso cansado por la calle triste.»",
+                author: "Ejemplo literario",
+                optionIds: ["hipalage", "sinestesia", "oximoron", "simil"],
+                explanation: "Es Hipálage: la tristeza pertenece al hombre que camina, pero el adjetivo se atribuye gramaticalmente a la calle."
+            },
+            {
+                id: 25,
+                text: "«Volverán las oscuras golondrinas\nen tu balcón sus nidos a colgar.»",
+                author: "Gustavo Adolfo Bécquer",
+                optionIds: ["hiperbaton", "paralelismo", "quiasmo", "zeugma"],
+                explanation: "Es Hipérbaton: se altera el orden sintáctico lógico ('Las oscuras golondrinas volverán a colgar sus nidos en tu balcón')."
+            },
+            {
+                id: 26,
+                text: "«Del salón en el ángulo oscuro,\nde su dueña tal vez olvidada,\nsilenciosa y cubierta de polvo,\nveíase el arpa.»",
+                author: "Gustavo Adolfo Bécquer",
+                optionIds: ["hiperbaton", "anadiplosis", "enumeracion", "apostrofe"],
+                explanation: "Es Hipérbaton: el sujeto ('el arpa') aparece desplazado al final de toda la estrofa."
+            },
+            {
+                id: 27,
+                text: "«Por tu amor me duele el aire, el corazón y el sombrero.»",
+                author: "Federico García Lorca",
+                optionIds: ["hiperbole", "personificacion", "ironia", "litote"],
+                explanation: "Es Hipérbole: una exageración poética desmesurada para expresar la magnitud del dolor amoroso."
+            },
+            {
+                id: 28,
+                text: "«Te llamé un millón de veces ayer por la tarde.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["hiperbole", "pleonasmo", "paradoja", "antitesis"],
+                explanation: "Es Hipérbole: se exagera de forma imposible el número de llamadas para enfatizar la insistencia."
+            },
+            {
+                id: 29,
+                text: "«¿Qué se hicieron las damas,\nsus tocados, sus vestidos,\nsus olores?»",
+                author: "Jorge Manrique",
+                optionIds: ["interrogacion_retorica", "apostrofe", "epifora", "ironia"],
+                explanation: "Es Interrogación retórica: el poeta pregunta por el destino de lo terrenal sin esperar respuesta, invitando a la reflexión."
+            },
+            {
+                id: 30,
+                text: "«¿Acaso no merecemos todos una segunda oportunidad?»",
+                author: "Ejemplo argumentativo",
+                optionIds: ["interrogacion_retorica", "litote", "eufemismo", "antitesis"],
+                explanation: "Es Interrogación retórica: formula una pregunta cuya respuesta afirmativa se da por sentada para persuadir."
+            },
+            {
+                id: 31,
+                text: "«¡Qué puntual eres! Solo has llegado cuarenta y cinco minutos tarde.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["ironia", "hiperbole", "oximoron", "paronomasia"],
+                explanation: "Es Ironía: el hablante dice '¡Qué puntual eres!' dando a entender exactamente lo contrario por el contexto."
+            },
+            {
+                id: 32,
+                text: "«Comieron una comida eterna, sin principio ni fin.»",
+                author: "Francisco de Quevedo (El Buscón)",
+                optionIds: ["ironia", "pleonasmo", "epiteto", "sinecdoque"],
+                explanation: "Es Ironía: Quevedo llama 'eterna' y 'sin principio ni fin' a una comida en la que apenas había nada que comer."
+            },
+            {
+                id: 33,
+                text: "«Aquella película no estuvo nada mal.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["litote", "eufemismo", "antitesis", "zeugma"],
+                explanation: "Es Lítote o atenuación: se niega lo contrario ('no estuvo nada mal') para afirmar de forma suavizada que estuvo muy bien."
+            },
+            {
+                id: 34,
+                text: "«No fue poco el susto que nos llevamos al oír el estruendo.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["litote", "hiperbole", "paradoja", "ironia"],
+                explanation: "Es Lítote o atenuación: al negar que fuera poco, se afirma atenuadamente que el susto fue enorme."
+            },
+            {
+                id: 35,
+                text: "«Nuestras vidas son los ríos\nque van a dar en la mar,\nque es el morir.»",
+                author: "Jorge Manrique",
+                optionIds: ["metafora", "simil", "metonimia", "personificacion"],
+                explanation: "Es Metáfora: identifica directamente la vida con los ríos y la muerte con el mar, sin usar nexos comparativos."
+            },
+            {
+                id: 36,
+                text: "«Las perlas de tu boca iluminaban toda la estancia.»",
+                author: "Ejemplo literario",
+                optionIds: ["metafora", "sinecdoque", "sinestesia", "hipalage"],
+                explanation: "Es Metáfora pura: sustituye el término real ('dientes') por el imaginario ('perlas') por su parecido estético."
+            },
+            {
+                id: 37,
+                text: "«Hoy en clase hemos leído a Cervantes y a Lope de Vega.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["metonimia", "sinecdoque", "metafora", "apostrofe"],
+                explanation: "Es Metonimia (relación autor por obra): se nombra al autor para referirse a sus libros."
+            },
+            {
+                id: 38,
+                text: "«Respetar las canas es señal de sabiduría.»",
+                author: "Refrán popular",
+                optionIds: ["metonimia", "epiteto", "personificacion", "eufemismo"],
+                explanation: "Es Metonimia (signo físico por la edad o condición): 'las canas' designan la vejez."
+            },
+            {
+                id: 39,
+                text: "«Es hielo abrasador, es fuego helado,\nes herida que duele y no se siente.»",
+                author: "Francisco de Quevedo",
+                optionIds: ["oximoron", "antitesis", "simil", "pleonasmo"],
+                explanation: "Es Oxímoron: une en un mismo sintagma dos conceptos opuestos ('hielo abrasador', 'fuego helado')."
+            },
+            {
+                id: 40,
+                text: "«Un silencio ensordecedor invadió la sala tras el anuncio.»",
+                author: "Ejemplo narrativo",
+                optionIds: ["oximoron", "sinestesia", "hiperbole", "hipalage"],
+                explanation: "Es Oxímoron: fusiona en el mismo grupo nominal dos términos contradictorios ('silencio' y 'ensordecedor')."
+            },
+            {
+                id: 41,
+                text: "«Vivo sin vivir en mí,\ny tan alta vida espero,\nque muero porque no muero.»",
+                author: "Santa Teresa de Jesús",
+                optionIds: ["paradoja", "oximoron", "ironia", "quiasmo"],
+                explanation: "Es Paradoja: plantea una contradicción lógica aparente ('muero porque no muero') que encierra un profundo sentido místico."
+            },
+            {
+                id: 42,
+                text: "«Al avaro, las riquezas lo hacen más pobre.»",
+                author: "Ejemplo filosófico",
+                optionIds: ["paradoja", "litote", "metonimia", "zeugma"],
+                explanation: "Es Paradoja: expresa una idea aparentemente absurda (tener riqueza empobrece) que revela una verdad moral."
+            },
+            {
+                id: 43,
+                text: "«Tu frente es el firmamento,\ntus ojos son dos luceros,\ntus labios son dos corales.»",
+                author: "Ejemplo poético",
+                optionIds: ["paralelismo", "anadiplosis", "epifora", "hiperbaton"],
+                explanation: "Es Paralelismo: los tres versos repiten exactamente la misma estructura sintáctica (Posesivo + Sustantivo + 'son' + Atributo)."
+            },
+            {
+                id: 44,
+                text: "«Los suspiros son aire y van al aire.\nLas lágrimas son agua y van al mar.»",
+                author: "Gustavo Adolfo Bécquer",
+                optionIds: ["paralelismo", "quiasmo", "epanadiplosis", "asindeton"],
+                explanation: "Es Paralelismo: ambos versos calcan idéntica distribución sintáctica y rítmica."
+            },
+            {
+                id: 45,
+                text: "«En buena compañía, no hay mal que dure cien años ni cuerpo que lo aguante... pero entre poca ropa y poca copa anda el juego.»",
+                author: "Juego fónico popular",
+                optionIds: ["paronomasia", "aliteracion", "poliptoton", "antitesis"],
+                explanation: "Es Paronomasia: enfrenta palabras de sonido casi idéntico ('ropa' y 'copa') con distinto significado."
+            },
+            {
+                id: 46,
+                text: "«A buen entendedor, pocas palabras; pero del dicho al hecho hay mucho trecho.»",
+                author: "Refrán popular",
+                optionIds: ["paronomasia", "quiasmo", "pleonasmo", "sinestesia"],
+                explanation: "Es Paronomasia por el juego fónico cercano entre 'hecho' y 'trecho'."
+            },
+            {
+                id: 47,
+                text: "«La ciudad era rosa y sonreía dulcemente.»",
+                author: "Federico García Lorca",
+                optionIds: ["personificacion", "hipalage", "metafora", "simil"],
+                explanation: "Es Personificación: se atribuye a un elemento inanimado (la ciudad) la acción humana de sonreír."
+            },
+            {
+                id: 48,
+                text: "«El viento rugía furioso contra los cristales de la ventana.»",
+                author: "Ejemplo narrativo",
+                optionIds: ["personificacion", "epiteto", "hiperbole", "apostrofe"],
+                explanation: "Es Personificación: se dota al viento de sentimientos y conductas propias de un ser animado ('rugía furioso')."
+            },
+            {
+                id: 49,
+                text: "«Temprano madrugó la madrugada.»",
+                author: "Miguel Hernández",
+                optionIds: ["pleonasmo", "poliptoton", "aliteracion", "epiteto"],
+                explanation: "Aunque también hay derivación, destacar 'madrugó la madrugada' (y 'temprano') constituye un Pleonasmo expresivo por redundancia semántica."
+            },
+            {
+                id: 50,
+                text: "«Lo vi con mis propios ojos, nadie me lo tuvo que contar.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["pleonasmo", "hiperbole", "sinecdoque", "litote"],
+                explanation: "Es Pleonasmo: añadir 'con mis propios ojos' al verbo 'vi' es redundante, pero aporta gran énfasis."
+            },
+            {
+                id: 51,
+                text: "«¿Cómo quieres que te quiera\nsi el que quiero que me quiera\nno me quiere como quiero que me quiera?»",
+                author: "Copla popular",
+                optionIds: ["poliptoton", "paronomasia", "epanadiplosis", "zeugma"],
+                explanation: "Es Políptoton: repetición de un mismo verbo ('querer') en múltiples formas conjugadas (quieres, quiera, quiero, quiere)."
+            },
+            {
+                id: 52,
+                text: "«Amigo, el que yo más quería,\nvenid al alba del día.»",
+                author: "Lírica tradicional (variante de amigo/amada)",
+                optionIds: ["apostrofe", "poliptoton", "quiasmo", "eufemismo"],
+                explanation: "Es Apóstrofe: apelación directa en segunda persona ('Amigo... venid')."
+            },
+            {
+                id: 53,
+                text: "«Hay un palacio y un río,\ny un lago y un puente viejo,\ny fuentes con musgo y hierba...»",
+                author: "Juan Ramón Jiménez",
+                optionIds: ["polisindeton", "asindeton", "enumeracion", "paralelismo"],
+                explanation: "Es Polisíndeton: la repetición insistente de la conjunción 'y' enlaza todos los elementos con lentitud evocadora."
+            },
+            {
+                id: 54,
+                text: "«Ni quiero oro, ni quiero plata, ni quiero honores, ni quiero fama.»",
+                author: "Ejemplo literario",
+                optionIds: ["polisindeton", "litote", "antitesis", "epifora"],
+                explanation: "Es Polisíndeton por la acumulación reiterada de la conjunción 'ni' ante cada complemento."
+            },
+            {
+                id: 55,
+                text: "«Cuando pitos, flautas;\ncuando flautas, pitos.»",
+                author: "Luis de Góngora",
+                optionIds: ["quiasmo", "anadiplosis", "paralelismo", "zeugma"],
+                explanation: "Es Quiasmo: los elementos se invierten en espejo (pitos - flautas / flautas - pitos)."
+            },
+            {
+                id: 56,
+                text: "«Hay grandes libros en el mundo, y grandes mundos en los libros.»",
+                author: "Ejemplo literario",
+                optionIds: ["quiasmo", "paradoja", "epanadiplosis", "poliptoton"],
+                explanation: "Es Quiasmo: invierte el orden de los términos clave (libros - mundo / mundos - libros)."
+            },
+            {
+                id: 57,
+                text: "«¡Cuánta nota dormía en sus cuerdas\ncomo el pájaro duerme en las ramas!»",
+                author: "Gustavo Adolfo Bécquer",
+                optionIds: ["simil", "metafora", "personificacion", "sinestesia"],
+                explanation: "Es Símil o comparación: compara explícitamente las notas musicales con un pájaro usando el nexo 'como'."
+            },
+            {
+                id: 58,
+                text: "«Pidió la mano de su prometida ante toda la familia.»",
+                author: "Ejemplo cotidiano",
+                optionIds: ["sinecdoque", "metonimia", "eufemismo", "metafora"],
+                explanation: "Es Sinécdoque (la parte por el todo): se menciona 'la mano' para referirse a la persona entera con quien casarse."
+            },
+            {
+                id: 59,
+                text: "«El dulce sonido de aquella voz aterciopelada nos cautivó.»",
+                author: "Ejemplo descriptivo",
+                optionIds: ["sinestesia", "epiteto", "hipalage", "oximoron"],
+                explanation: "Es Sinestesia: mezcla percepciones del gusto ('dulce') y del tacto ('aterciopelada') aplicadas al oído ('sonido/voz')."
+            },
+            {
+                id: 60,
+                text: "«La fortuna nos trajo alegría; la desdicha, lágrimas.»",
+                author: "Ejemplo retórico",
+                optionIds: ["zeugma", "asindeton", "antitesis", "quiasmo"],
+                explanation: "Es Zeugma: en la segunda oración se omite el verbo 'trajo' porque ya aparece expreso en la primera."
+            }
+        ];
+
+        // =========================================================================
+        // 3. BANCO DE 60 EJERCICIOS PARA LA PRÁCTICA ESCRITA (DISTINTOS AL TEST)
+        // =========================================================================
+        const WRITE_QUESTIONS = [
+            {
+                id: 1,
+                text: "«Con el ala aleve del leve abanico.»",
+                author: "Rubén Darío",
+                correctId: "aliteracion",
+                explanation: "Aliteración: repetición de los sonidos /l/ y /b-v/ que sugiere el suave movimiento del abanico."
+            },
+            {
+                id: 2,
+                text: "«El ruido con que rueda la ronca tempestad.»",
+                author: "José Zorrilla",
+                correctId: "aliteracion",
+                explanation: "Aliteración: repetición del sonido vibrante múltiple /rr/ para imitar el estruendo del trueno."
+            },
+            {
+                id: 3,
+                text: "«A veces pienso en ti incluso sin pensar,\npensar es mi condena cuando no estás.»",
+                author: "Ejemplo poético",
+                correctId: "anadiplosis",
+                explanation: "Anadiplosis: la palabra 'pensar' cierra el primer verso y abre el segundo."
+            },
+            {
+                id: 4,
+                text: "«Mal te perdonarán a ti las horas,\nlas horas que limando están los días,\nlos días que royendo están los años.»",
+                author: "Luis de Góngora",
+                correctId: "anadiplosis",
+                explanation: "Anadiplosis encadenada: 'las horas' y 'los días' se repiten al final de un verso y al inicio del siguiente."
+            },
+            {
+                id: 5,
+                text: "«Dale al aspa, molino,\nhasta nevar el trigo;\ndale a la piedra, agua,\nhasta ponerla mansa.»",
+                author: "Miguel Hernández",
+                correctId: "anafora",
+                explanation: "Anáfora: repetición de 'dale a...' al principio de estrofas o versos alternos."
+            },
+            {
+                id: 6,
+                text: "«Por una mirada, un mundo;\npor una sonrisa, un cielo;\npor un beso... ¡yo no sé\nqué te diera por un beso!»",
+                author: "Gustavo Adolfo Bécquer",
+                correctId: "anafora",
+                explanation: "Anáfora: repetición de 'por una / por un' al comienzo de tres versos consecutivos."
+            },
+            {
+                id: 7,
+                text: "«Me esfuerzo por olvidarte y sin querer te recuerdo.»",
+                author: "Ejemplo lírico",
+                correctId: "antitesis",
+                explanation: "Antítesis: contraposición directa entre los verbos antónimos 'olvidarte' y 'recuerdo'."
+            },
+            {
+                id: 8,
+                text: "«Ayer naciste y morirás mañana.»",
+                author: "Luis de Góngora",
+                correctId: "antitesis",
+                explanation: "Antítesis: enfrenta dos parejas de opuestos (ayer/mañana y naciste/morirás) para reflejar la fugacidad de la vida."
+            },
+            {
+                id: 9,
+                text: "«¡Oh noche que guiaste!\n¡Oh noche amable más que el alborada!»",
+                author: "San Juan de la Cruz",
+                correctId: "apostrofe",
+                explanation: "Apóstrofe: apelación exclamativa directa a la noche como si fuera un interlocutor."
+            },
+            {
+                id: 10,
+                text: "«Dime tú, viejo mar, ¿qué secretos guardas en tus abismos?»",
+                author: "Ejemplo poético",
+                correctId: "apostrofe",
+                explanation: "Apóstrofe: el hablante se dirige directamente en segunda persona al mar."
+            },
+            {
+                id: 11,
+                text: "«Desmayarse, atreverse, estar furioso,\náspero, tierno, liberal, esquivo,\nalentado, mortal, difunto, vivo...»",
+                author: "Lope de Vega",
+                correctId: "asindeton",
+                explanation: "Asíndeton: sucesión vertiginosa de infinitivos y adjetivos sin ninguna conjunción coordinante."
+            },
+            {
+                id: 12,
+                text: "«Sube, baja, salta, corre, grita sin parar ni un segundo.»",
+                author: "Ejemplo cotidiano",
+                correctId: "asindeton",
+                explanation: "Asíndeton: omisión de la conjunción 'y' entre los verbos para dar sensación de rapidez."
+            },
+            {
+                id: 13,
+                text: "«En el mercado había manzanas, peras, uvas, melocotones, higos y ciruelas.»",
+                author: "Ejemplo descriptivo",
+                correctId: "enumeracion",
+                explanation: "Enumeración: lista acumulada de sustantivos de la misma categoría (frutas)."
+            },
+            {
+                id: 14,
+                text: "«Llamas, dolores, guerras, muertes, asolamientos, fieros males\nentre tus brazos cierras...»",
+                author: "Fray Luis de León",
+                correctId: "enumeracion",
+                explanation: "Enumeración: acumulación de sustantivos que describen las consecuencias de la invasión."
+            },
+            {
+                id: 15,
+                text: "«¿Cómo era, Dios mío, cómo era?»",
+                author: "Juan Ramón Jiménez",
+                correctId: "epanadiplosis",
+                explanation: "Epanadiplosis: el verso empieza y termina exactamente con la misma expresión ('cómo era')."
+            },
+            {
+                id: 16,
+                text: "«Fuera menos penado si no fuera\nnardo tu tez para mi vista, nardo.»",
+                author: "Miguel Hernández",
+                correctId: "epanadiplosis",
+                explanation: "Epanadiplosis: la palabra 'nardo' abre y cierra el segundo verso."
+            },
+            {
+                id: 17,
+                text: "«El día que me quieras tendrá más luz que junio;\nla noche que me quieras será de plenilunio.»",
+                author: "Amado Nervo (variante)",
+                correctId: "paralelismo",
+                explanation: "Paralelismo: ambos versos repiten idéntico esquema sintáctico ('El/La [sust.] que me quieras + verbo + complemento')."
+            },
+            {
+                id: 18,
+                text: "«No decía palabras,\nacercaba tan solo un cuerpo interrogante,\nporque ignoraba que el deseo es una pregunta\ncuya respuesta no existe,\nuna hoja cuya rama no existe,\nun mundo cuyo cielo no existe.»",
+                author: "Luis Cernuda",
+                correctId: "epifora",
+                explanation: "Epífora: repetición de las palabras 'no existe' al final de los tres últimos versos."
+            },
+            {
+                id: 19,
+                text: "«Sobre la fría nieve se dibujaban las huellas del lobo.»",
+                author: "Ejemplo descriptivo",
+                correctId: "epiteto",
+                explanation: "Epíteto: el adjetivo 'fría' expresa una cualidad inherente e inseparable de la nieve."
+            },
+            {
+                id: 20,
+                text: "«El ardiente sol del mediodía castigaba el desierto.»",
+                author: "Ejemplo narrativo",
+                correctId: "epiteto",
+                explanation: "Epíteto: 'ardiente' es una característica propia y sobreentendida del sol."
+            },
+            {
+                id: 21,
+                text: "«El paciente dio su último suspiro rodeado de sus seres queridos.»",
+                author: "Ejemplo cotidiano",
+                correctId: "eufemismo",
+                explanation: "Eufemismo: se suaviza la idea de la muerte ('murió') mediante un rodeo decoroso."
+            },
+            {
+                id: 22,
+                text: "«En aquel país se produjeron numerosos daños colaterales durante el conflicto.»",
+                author: "Ejemplo periodístico",
+                correctId: "eufemismo",
+                explanation: "Eufemismo: término suave usado para evitar nombrar directamente las muertes de civiles."
+            },
+            {
+                id: 23,
+                text: "«El avaro contaba sus monedas con dedos codiciosos.»",
+                author: "Ejemplo literario",
+                correctId: "hipalage",
+                explanation: "Hipálage: la codicia es un rasgo moral de la persona avara, pero el adjetivo se transfiere a sus dedos."
+            },
+            {
+                id: 24,
+                text: "«Iban oscuros bajo la noche solitaria.»",
+                author: "Virgilio (adaptación clásica)",
+                correctId: "hipalage",
+                explanation: "Hipálage: se intercambian las cualidades; quienes iban solitarios eran los caminantes, y oscura era la noche."
+            },
+            {
+                id: 25,
+                text: "«De verdes sauces hay una espesura.»",
+                author: "Garcilaso de la Vega",
+                correctId: "hiperbaton",
+                explanation: "Hipérbaton: alteración del orden habitual ('Hay una espesura de verdes sauces')."
+            },
+            {
+                id: 26,
+                text: "«Pidió las llaves a la sobrina del aposento.»",
+                author: "Miguel de Cervantes",
+                correctId: "hiperbaton",
+                explanation: "Hipérbaton: separación del complemento 'del aposento' respecto de 'las llaves', a las que modifica."
+            },
+            {
+                id: 27,
+                text: "«Con mi llorar las piedras enternecen\nsu natural dureza y la quebrantan.»",
+                author: "Garcilaso de la Vega",
+                correctId: "hiperbole",
+                explanation: "Hipérbole: exageración poética al afirmar que el llanto ablanda y rompe las piedras."
+            },
+            {
+                id: 28,
+                text: "«Me muero de hambre, me comería una vaca entera ahora mismo.»",
+                author: "Ejemplo cotidiano",
+                correctId: "hiperbole",
+                explanation: "Hipérbole: exageración evidente de la sensación de hambre."
+            },
+            {
+                id: 29,
+                text: "«¿Por qué este inquieto y abrasador deseo?»",
+                author: "José de Espronceda",
+                correctId: "interrogacion_retorica",
+                explanation: "Interrogación retórica: pregunta introspectiva que expresa angustia sin esperar contestación."
+            },
+            {
+                id: 30,
+                text: "«¿No ha de haber un espíritu valiente?\n¿Siempre se ha de sentir lo que se dice?»",
+                author: "Francisco de Quevedo",
+                correctId: "interrogacion_retorica",
+                explanation: "Interrogación retórica: preguntas lanzadas para denunciar y hacer reflexionar al lector."
+            },
+            {
+                id: 31,
+                text: "«¡Qué gran idea tuviste al salir sin paraguas en plena tormenta!»",
+                author: "Ejemplo cotidiano",
+                correctId: "ironia",
+                explanation: "Ironía: se elogia una acción ('¡Qué gran idea!') cuando el contexto demuestra que fue un error evidente."
+            },
+            {
+                id: 32,
+                text: "«Salió de la cárcel con tanta honra, que le acompañaron doscientos cardenales; salvo que a ninguno llamaban eminencia.»",
+                author: "Francisco de Quevedo",
+                correctId: "ironia",
+                explanation: "Ironía: Quevedo finge hablar de honra y altos cargos eclesiásticos cuando en realidad describe los moratones de una paliza."
+            },
+            {
+                id: 33,
+                text: "«El examen de literatura no fue precisamente fácil.»",
+                author: "Ejemplo cotidiano",
+                correctId: "litote",
+                explanation: "Lítote o atenuación: niega que fuera fácil para expresar de forma atenuada que resultó muy difícil."
+            },
+            {
+                id: 34,
+                text: "«No es nada tonto el muchacho; siempre sabe cómo salir del paso.»",
+                author: "Ejemplo cotidiano",
+                correctId: "litote",
+                explanation: "Lítote o atenuación: se niega la cualidad opuesta ('no es nada tonto') para afirmar que es muy listo."
+            },
+            {
+                id: 35,
+                text: "«El tambor de tu pecho delata tus nervios.»",
+                author: "Ejemplo poético",
+                correctId: "metafora",
+                explanation: "Metáfora: identifica el corazón latiendo con un tambor por la semejanza rítmica, sin nexo comparativo."
+            },
+            {
+                id: 36,
+                text: "«Su luna de pergamino\nPreciosa tocando viene.»",
+                author: "Federico García Lorca",
+                correctId: "metafora",
+                explanation: "Metáfora pura: 'luna de pergamino' sustituye al término real 'pandereta' por su forma redonda y su material."
+            },
+            {
+                id: 37,
+                text: "«Se tomó tres copas antes de empezar a cantar.»",
+                author: "Ejemplo cotidiano",
+                correctId: "metonimia",
+                explanation: "Metonimia (continente por contenido): se nombra el recipiente ('copas') por el líquido que contiene."
+            },
+            {
+                id: 38,
+                text: "«El primer violín de la orquesta recibió una gran ovación.»",
+                author: "Ejemplo musical",
+                correctId: "metonimia",
+                explanation: "Metonimia (instrumento por el músico que lo toca): 'el primer violín' designa al violinista."
+            },
+            {
+                id: 39,
+                text: "«La música callada,\nla soledad sonora.»",
+                author: "San Juan de la Cruz",
+                correctId: "oximoron",
+                explanation: "Oxímoron: unión inmediata de dos conceptos opuestos dentro de un mismo sintagma ('música callada', 'soledad sonora')."
+            },
+            {
+                id: 40,
+                text: "«Era una dulce amargura recordar aquellos veranos de infancia.»",
+                author: "Ejemplo narrativo",
+                correctId: "oximoron",
+                explanation: "Oxímoron: combina dos términos antónimos ('dulce' y 'amargura') en el mismo grupo nominal."
+            },
+            {
+                id: 41,
+                text: "«Solo sé que no sé nada.»",
+                author: "Sócrates",
+                correctId: "paradoja",
+                explanation: "Paradoja: afirmación aparentemente contradictoria (saber algo consiste en reconocer que no se sabe nada) que encierra sabiduría."
+            },
+            {
+                id: 42,
+                text: "«Mira al avaro, en sus riquezas pobre.»",
+                author: "Bartolomé Leonardo de Argensola",
+                correctId: "paradoja",
+                explanation: "Paradoja: contrapone una idea lógicamente contradictoria (ser pobre en medio de la riqueza) con sentido moral."
+            },
+            {
+                id: 43,
+                text: "«Que los gritos de angustia del hombre los ahogan con cuentos,\nque el llanto del hombre lo taponan con cuentos.»",
+                author: "León Felipe",
+                correctId: "epifora",
+                explanation: "Epífora: repetición de la misma expresión ('con cuentos') al final de dos versos consecutivos."
+            },
+            {
+                id: 44,
+                text: "«Canta el pájaro en la rama,\nllora el niño en la cuna,\nbrilla el astro en el cielo.»",
+                author: "Ejemplo poético",
+                correctId: "paralelismo",
+                explanation: "Paralelismo: repetición exacta de la estructura sintáctica (Verbo + Sujeto + Complemento circunstancial de lugar)."
+            },
+            {
+                id: 45,
+                text: "«Con dados ganan condados.»",
+                author: "Luis de Góngora",
+                correctId: "paronomasia",
+                explanation: "Paronomasia: juego fónico entre palabras de sonido muy semejante ('con dados' y 'condados') y significado distinto."
+            },
+            {
+                id: 46,
+                text: "«El erizo se irisa, se eriza, se riza de risa.»",
+                author: "Octavio Paz",
+                correctId: "paronomasia",
+                explanation: "Paronomasia: acumulación lúdica de palabras con sonidos casi idénticos (irisa, eriza, riza, risa)."
+            },
+            {
+                id: 47,
+                text: "«Las estrellas nos miraban\nmientras la ciudad sonreía.»",
+                author: "Ejemplo lírico",
+                correctId: "personificacion",
+                explanation: "Personificación: atribuye acciones humanas (mirar, sonreír) a las estrellas y a la ciudad."
+            },
+            {
+                id: 48,
+                text: "«El otoño lloraba hojas secas sobre el banco vacío del parque.»",
+                author: "Ejemplo narrativo",
+                correctId: "personificacion",
+                explanation: "Personificación: dota a una estación del año (el otoño) de la capacidad humana de llorar."
+            },
+            {
+                id: 49,
+                text: "«Cállate la boca de una vez y deja de gritar.»",
+                author: "Ejemplo cotidiano",
+                correctId: "pleonasmo",
+                explanation: "Pleonasmo: redundancia expresiva intencionada ('cállate la boca'), ya que solo se puede callar con la boca."
+            },
+            {
+                id: 50,
+                text: "«De los sus ojos tan fuertemientre llorando.»",
+                author: "Poema de Mio Cid",
+                correctId: "pleonasmo",
+                explanation: "Pleonasmo: 'llorar de los ojos' añade un complemento innecesario desde el punto de vista lógico para intensificar el dolor."
+            },
+            {
+                id: 51,
+                text: "«Soy un fue, y un será, y un es cansado.»",
+                author: "Francisco de Quevedo",
+                correctId: "poliptoton",
+                explanation: "Políptoton: emplea el mismo verbo ('ser') en tres tiempos gramaticales distintos (pasado, futuro y presente)."
+            },
+            {
+                id: 52,
+                text: "«No me mates con tu mirada, que ya estoy muerto de amor y tu muerte será la mía.»",
+                author: "Ejemplo literario",
+                correctId: "poliptoton",
+                explanation: "Políptoton: repetición de la misma raíz léxica con distintas formas gramaticales (mates, muerto, muerte)."
+            },
+            {
+                id: 53,
+                text: "«Y sueña. Y ama, y vibra. Y es hija del sol.»",
+                author: "Rubén Darío",
+                correctId: "polisindeton",
+                explanation: "Polisíndeton: repetición deliberada de la conjunción 'y' al inicio de cada acción para solemnizar el ritmo."
+            },
+            {
+                id: 54,
+                text: "«Oigo son de armas y de carros y de voces y timbales.»",
+                author: "Fernando de Herrera",
+                correctId: "polisindeton",
+                explanation: "Polisíndeton: multiplicación de la conjunción 'y' entre los distintos elementos enumerados."
+            },
+            {
+                id: 55,
+                text: "«Ni son todos los que están, ni están todos los que son.»",
+                author: "Refrán popular",
+                correctId: "quiasmo",
+                explanation: "Quiasmo: invierte en espejo el orden de los verbos (son - están / están - son)."
+            },
+            {
+                id: 56,
+                text: "«Quien tiene hambre, sueña con pan; con pan sueña quien tiene hambre.»",
+                author: "Ejemplo retórico",
+                correctId: "quiasmo",
+                explanation: "Quiasmo: estructura cruzada A-B / B-A entre las dos mitades de la oración."
+            },
+            {
+                id: 57,
+                text: "«Sus ojos brillaban en la oscuridad como dos luceros encendidos.»",
+                author: "Ejemplo descriptivo",
+                correctId: "simil",
+                explanation: "Símil o comparación: relaciona los ojos con dos luceros mediante el nexo comparativo explícito 'como'."
+            },
+            {
+                id: 58,
+                text: "«Tiene cuatro bocas que alimentar en casa.»",
+                author: "Ejemplo cotidiano",
+                correctId: "sinecdoque",
+                explanation: "Sinécdoque (la parte por el todo): menciona 'bocas' para referirse a las personas (hijos o familiares) que dependen de él."
+            },
+            {
+                id: 59,
+                text: "«Escuchamos una melodía cálida y luminosa en el auditorio.»",
+                author: "Ejemplo descriptivo",
+                correctId: "sinestesia",
+                explanation: "Sinestesia: atribuye sensaciones táctiles ('cálida') y visuales ('luminosa') a una percepción auditiva ('melodía')."
+            },
+            {
+                id: 60,
+                text: "«Él trajo el vino; su hermano, el pan; y nosotros, el postre.»",
+                author: "Ejemplo cotidiano",
+                correctId: "zeugma",
+                explanation: "Zeugma: se omite el verbo 'trajo' en la segunda y tercera cláusulas porque se sobreentiende desde la primera."
+            }
+        ];
+
+        // =========================================================================
+        // 4. ESTADO GLOBAL DE LA APLICACIÓN
+        // =========================================================================
+        let currentTab = 'estudio';
+        let studyFilter = 'all';
+
+        // Estado Sección 2 (Test)
+        let testDeck = [...TEST_QUESTIONS];
+        let testCurrentIndex = 0;
+        let testAnswers = {}; // { questionId: { selectedId, isCorrect } }
+        let testWrongOnlyMode = false;
+
+        // Estado Sección 3 (Práctica Escrita)
+        let writeDeck = [...WRITE_QUESTIONS];
+        let writeCurrentIndex = 0;
+        let writeAnswers = {}; // { questionId: { userText, isCorrect } }
+        let writeHintsLevel = {}; // { questionId: 0 | 1 | 2 }
+        let writeWrongOnlyMode = false;
+
+        // Helper: Obtener datos de una figura por ID
+        function getFigureById(id) {
+            return FIGURES_DB.find(f => f.id === id);
+        }
+
+        // Helper: Normalizar texto (quitar tildes, mayúsculas, espacios extra)
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/\s+/g, " ");
+        }
+
+        // =========================================================================
+        // 5. NAVEGACIÓN ENTRE PESTAÑAS
+        // =========================================================================
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const sections = ['estudio', 'test', 'escritura'];
+            sections.forEach(sec => {
+                const sectionEl = document.getElementById(`section-${sec}`);
+                const btnEl = document.getElementById(`tab-btn-${sec}`);
+                if (sec === tabName) {
+                    sectionEl.classList.remove('hidden');
+                    btnEl.classList.add('bg-white', 'text-indigo-700', 'shadow-sm');
+                    btnEl.classList.remove('text-slate-600', 'hover:text-slate-900');
+                } else {
+                    sectionEl.classList.add('hidden');
+                    btnEl.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm');
+                    btnEl.classList.add('text-slate-600', 'hover:text-slate-900');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 6. LÓGICA DE SECCIÓN 1: TABLA DE ESTUDIO
+        // =========================================================================
+        function renderStudySection() {
+            const query = normalizeText(document.getElementById('study-search').value || '');
+            const clearBtn = document.getElementById('clear-search-btn');
+            clearBtn.classList.toggle('hidden', query.length === 0);
+
+            const filtered = FIGURES_DB.filter(fig => {
+                const matchesCategory = studyFilter === 'all' || fig.category === studyFilter;
+                if (!matchesCategory) return false;
+                if (!query) return true;
+
+                const searchable = normalizeText(
+                    `${fig.name} ${fig.definition} ${fig.keyQuestion} ${fig.exampleHTML.replace(/<[^>]*>/g, '')}`
+                );
+                return searchable.includes(query);
+            });
+
+            document.getElementById('study-count-label').textContent =
+                `Mostrando ${filtered.length} de ${FIGURES_DB.length} figuras retóricas`;
+
+            const tbody = document.getElementById('study-table-body');
+            const cardsContainer = document.getElementById('study-cards-container');
+            const emptyState = document.getElementById('study-empty-state');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                cardsContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // Render Desktop Table Rows
+            tbody.innerHTML = filtered.map((fig, idx) => {
+                const badgeClass = fig.category === 'diccion'
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-purple-50 text-purple-700 border-purple-200';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition align-top">
+                        <td class="py-4 px-5">
+                            <div class="font-bold text-slate-900 text-base">${fig.name}</div>
+                            <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">
+                                ${fig.categoryLabel}
+                            </span>
+                        </td>
+                        <td class="py-4 px-5 text-slate-700 leading-relaxed">
+                            ${fig.definition}
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-950 font-medium leading-relaxed">
+                                💡 ${fig.keyQuestion}
+                            </div>
+                        </td>
+                        <td class="py-4 px-5">
+                            <div class="literary-quote bg-cream border-l-2 border-indigo-500 pl-3 py-1 text-slate-800 leading-relaxed">
+                                ${fig.exampleHTML}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Mobile/Tablet Cards
+            cardsContainer.innerHTML = filtered.map(fig => {
+                const badgeClass = fig.category === 'diccion'
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-purple-50 text-purple-700 border-purple-200';
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-3.5">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-bold text-lg text-slate-900">${fig.name}</h3>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${badgeClass}">
+                                    ${fig.categoryLabel}
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-700 mt-2 leading-relaxed">${fig.definition}</p>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 font-medium">
+                                💡 <strong>Clave PAU:</strong> ${fig.keyQuestion}
+                            </div>
+                            <div class="literary-quote bg-cream border-l-3 border-indigo-600 rounded-r-xl p-3 text-sm text-slate-800 leading-relaxed">
+                                ${fig.exampleHTML}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterStudyTable() {
+            renderStudySection();
+        }
+
+        function clearStudySearch() {
+            document.getElementById('study-search').value = '';
+            renderStudySection();
+        }
+
+        function setStudyFilter(filter) {
+            studyFilter = filter;
+            ['all', 'diccion', 'pensamiento'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = 'study-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'study-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+            renderStudySection();
+        }
+
+        // =========================================================================
+        // 7. LÓGICA DE SECCIÓN 2: TEST DE OPCIÓN MÚLTIPLE (60 PREGUNTAS)
+        // =========================================================================
+        function updateTestStats() {
+            const totalInDeck = testDeck.length;
+            const answeredIds = Object.keys(testAnswers).map(Number);
+            const correctCount = Object.values(testAnswers).filter(a => a.isCorrect).length;
+            const wrongCount = Object.values(testAnswers).filter(a => !a.isCorrect).length;
+
+            document.getElementById('test-progress-text').textContent = `${answeredIds.length} / ${totalInDeck}`;
+            document.getElementById('test-score-correct').textContent = correctCount;
+            document.getElementById('test-score-wrong').textContent = wrongCount;
+            document.getElementById('nav-badge-test').textContent = `${answeredIds.length}/${TEST_QUESTIONS.length}`;
+
+            const pct = totalInDeck > 0 ? Math.round((answeredIds.length / totalInDeck) * 100) : 0;
+            document.getElementById('test-progress-bar').style.width = `${pct}%`;
+
+            const retryBtn = document.getElementById('btn-test-retry-wrong');
+            if (wrongCount > 0 && !testWrongOnlyMode) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('test-wrong-count-btn').textContent = wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            renderTestNavigator();
+        }
+
+        function renderTestQuestion() {
+            const cardWrapper = document.getElementById('test-card-wrapper');
+            const summaryCard = document.getElementById('test-summary-card');
+
+            if (testCurrentIndex >= testDeck.length) {
+                cardWrapper.classList.add('hidden');
+                summaryCard.classList.remove('hidden');
+                showTestSummary();
+                return;
+            }
+
+            cardWrapper.classList.remove('hidden');
+            summaryCard.classList.add('hidden');
+
+            const q = testDeck[testCurrentIndex];
+            const existingAnswer = testAnswers[q.id];
+
+            document.getElementById('test-q-number').textContent =
+                `Pregunta ${testCurrentIndex + 1} de ${testDeck.length}`;
+            document.getElementById('test-q-text').textContent = q.text;
+            document.getElementById('test-q-author').textContent = q.author ? `— ${q.author}` : '';
+
+            const statusEl = document.getElementById('test-q-status');
+            if (existingAnswer) {
+                statusEl.textContent = existingAnswer.isCorrect ? '✓ Respondida correctamente' : '✕ Respondida incorrectamente';
+                statusEl.className = existingAnswer.isCorrect
+                    ? 'text-xs font-bold text-emerald-700'
+                    : 'text-xs font-bold text-rose-700';
+            } else {
+                statusEl.textContent = 'Selecciona una opción';
+                statusEl.className = 'text-xs font-medium text-slate-400';
+            }
+
+            // Render 4 options
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsGrid = document.getElementById('test-options-grid');
+            optionsGrid.innerHTML = q.optionIds.map((optId, idx) => {
+                const fig = getFigureById(optId);
+                let btnClasses = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800';
+                let badgeClasses = 'bg-slate-100 text-slate-600';
+                let icon = '';
+
+                if (existingAnswer) {
+                    if (optId === q.correctId) {
+                        btnClasses = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-200';
+                        badgeClasses = 'bg-emerald-600 text-white';
+                        icon = '<span class="ml-auto text-emerald-600 font-bold">✓</span>';
+                    } else if (optId === existingAnswer.selectedId && !existingAnswer.isCorrect) {
+                        btnClasses = 'border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-200';
+                        badgeClasses = 'bg-rose-600 text-white';
+                        icon = '<span class="ml-auto text-rose-600 font-bold">✕</span>';
+                    } else {
+                        btnClasses = 'border-slate-200 bg-slate-50/70 text-slate-400 opacity-70';
+                    }
+                }
+
+                return `
+                    <button
+                        type="button"
+                        ${existingAnswer ? 'disabled' : ''}
+                        onclick="selectTestOption('${optId}')"
+                        class="w-full text-left p-4 rounded-xl border-2 font-semibold text-sm transition-all flex items-center gap-3 ${btnClasses}"
+                    >
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeClasses}">
+                            ${letters[idx]}
+                        </span>
+                        <span>${fig.name}</span>
+                        ${icon}
+                    </button>
+                `;
+            }).join('');
+
+            // Feedback box
+            const fbBox = document.getElementById('test-feedback-box');
+            const fbTitle = document.getElementById('test-feedback-title');
+            const fbExp = document.getElementById('test-feedback-explanation');
+
+            if (existingAnswer) {
+                fbBox.classList.remove('hidden');
+                const correctFig = getFigureById(q.correctId);
+                if (existingAnswer.isCorrect) {
+                    fbBox.className = 'rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-sm space-y-1.5 fade-in';
+                    fbTitle.className = 'flex items-center gap-2 font-bold text-base text-emerald-800';
+                    fbTitle.innerHTML = `<span>🎉 ¡Correcto! Es ${correctFig.name}</span>`;
+                } else {
+                    fbBox.className = 'rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-sm space-y-1.5 fade-in';
+                    fbTitle.className = 'flex items-center gap-2 font-bold text-base text-rose-800';
+                    fbTitle.innerHTML = `<span>❌ Incorrecto. La respuesta correcta es: ${correctFig.name}</span>`;
+                }
+                fbExp.textContent = q.explanation;
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            // Navigation buttons
+            document.getElementById('test-prev-btn').disabled = testCurrentIndex === 0;
+            const nextLabel = document.getElementById('test-next-label');
+            nextLabel.textContent = testCurrentIndex === testDeck.length - 1 ? 'Ver resultados' : 'Siguiente';
+
+            updateTestStats();
+        }
+
+        function selectTestOption(selectedId) {
+            const q = testDeck[testCurrentIndex];
+            if (testAnswers[q.id]) return;
+
+            const isCorrect = selectedId === q.correctId;
+            testAnswers[q.id] = { selectedId, isCorrect };
+            renderTestQuestion();
+        }
+
+        function nextTestQuestion() {
+            if (testCurrentIndex < testDeck.length) {
+                testCurrentIndex++;
+                renderTestQuestion();
+            }
+        }
+
+        function prevTestQuestion() {
+            if (testCurrentIndex > 0) {
+                testCurrentIndex--;
+                renderTestQuestion();
+            }
+        }
+
+        function jumpToTestQuestion(idx) {
+            testCurrentIndex = idx;
+            renderTestQuestion();
+        }
+
+        function toggleTestNavigator() {
+            document.getElementById('test-navigator-panel').classList.toggle('hidden');
+        }
+
+        function renderTestNavigator() {
+            const grid = document.getElementById('test-navigator-grid');
+            grid.innerHTML = testDeck.map((q, idx) => {
+                const ans = testAnswers[q.id];
+                let cls = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                if (ans) {
+                    cls = ans.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                }
+                if (idx === testCurrentIndex) {
+                    cls += ' ring-2 ring-indigo-600 ring-offset-1 font-extrabold';
+                }
+                return `
+                    <button onclick="jumpToTestQuestion(${idx})" class="h-8 rounded-lg text-xs font-semibold transition ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function shuffleTestQuestions() {
+            for (let i = testDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [testDeck[i], testDeck[j]] = [testDeck[j], testDeck[i]];
+                // Also shuffle options inside each question
+                const opts = testDeck[i].optionIds;
+                for (let k = opts.length - 1; k > 0; k--) {
+                    const m = Math.floor(Math.random() * (k + 1));
+                    [opts[k], opts[m]] = [opts[m], opts[k]];
+                }
+            }
+            testCurrentIndex = 0;
+            renderTestQuestion();
+        }
+
+        function startTestWrongOnly() {
+            const wrongQuestions = TEST_QUESTIONS.filter(q => testAnswers[q.id] && !testAnswers[q.id].isCorrect);
+            if (wrongQuestions.length === 0) return;
+
+            testWrongOnlyMode = true;
+            testDeck = wrongQuestions.map(q => ({ ...q }));
+            wrongQuestions.forEach(q => { delete testAnswers[q.id]; });
+            testCurrentIndex = 0;
+            document.getElementById('test-mode-badge').textContent = `Modo: Repaso de falladas (${testDeck.length})`;
+            renderTestQuestion();
+        }
+
+        function resetTest() {
+            testWrongOnlyMode = false;
+            testDeck = TEST_QUESTIONS.map(q => ({ ...q, optionIds: [...q.optionIds] }));
+            testAnswers = {};
+            testCurrentIndex = 0;
+            document.getElementById('test-mode-badge').textContent = 'Modo: Banco completo (60 preguntas)';
+            renderTestQuestion();
+        }
+
+        function showTestSummary() {
+            const total = testDeck.length;
+            const correct = testDeck.filter(q => testAnswers[q.id]?.isCorrect).length;
+            const wrong = testDeck.filter(q => testAnswers[q.id] && !testAnswers[q.id].isCorrect).length;
+            const grade = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+
+            document.getElementById('summary-test-total').textContent = `${correct + wrong} / ${total}`;
+            document.getElementById('summary-test-correct').textContent = correct;
+            document.getElementById('summary-test-wrong').textContent = wrong;
+            document.getElementById('summary-test-grade').textContent = `${grade} / 10`;
+
+            const retryBtn = document.getElementById('summary-retry-wrong-btn');
+            retryBtn.classList.toggle('hidden', wrong === 0);
+        }
+
+        // =========================================================================
+        // 8. LÓGICA DE SECCIÓN 3: PRÁCTICA ESCRITA AUTOCORRECTIVA (60 EJERCICIOS)
+        // =========================================================================
+        function updateWriteStats() {
+            const totalInDeck = writeDeck.length;
+            const answeredIds = Object.keys(writeAnswers).map(Number);
+            const correctCount = Object.values(writeAnswers).filter(a => a.isCorrect).length;
+            const wrongCount = Object.values(writeAnswers).filter(a => !a.isCorrect).length;
+
+            document.getElementById('write-progress-text').textContent = `${answeredIds.length} / ${totalInDeck}`;
+            document.getElementById('write-score-correct').textContent = correctCount;
+            document.getElementById('write-score-wrong').textContent = wrongCount;
+            document.getElementById('nav-badge-escritura').textContent = `${answeredIds.length}/${WRITE_QUESTIONS.length}`;
+
+            const pct = totalInDeck > 0 ? Math.round((answeredIds.length / totalInDeck) * 100) : 0;
+            document.getElementById('write-progress-bar').style.width = `${pct}%`;
+
+            const retryBtn = document.getElementById('btn-write-retry-wrong');
+            if (wrongCount > 0 && !writeWrongOnlyMode) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('write-wrong-count-btn').textContent = wrongCount;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            renderWriteNavigator();
+        }
+
+        function renderWriteQuestion() {
+            const cardWrapper = document.getElementById('write-card-wrapper');
+            const summaryCard = document.getElementById('write-summary-card');
+
+            if (writeCurrentIndex >= writeDeck.length) {
+                cardWrapper.classList.add('hidden');
+                summaryCard.classList.remove('hidden');
+                showWriteSummary();
+                return;
+            }
+
+            cardWrapper.classList.remove('hidden');
+            summaryCard.classList.add('hidden');
+
+            const q = writeDeck[writeCurrentIndex];
+            const fig = getFigureById(q.correctId);
+            const existing = writeAnswers[q.id];
+            const hintLevel = writeHintsLevel[q.id] || 0;
+
+            document.getElementById('write-q-number').textContent =
+                `Ejercicio ${writeCurrentIndex + 1} de ${writeDeck.length}`;
+            document.getElementById('write-q-text').textContent = q.text;
+            document.getElementById('write-q-author').textContent = q.author ? `— ${q.author}` : '';
+
+            // Hints UI
+            const hintBtn = document.getElementById('write-hint-btn');
+            const hintBtnLabel = document.getElementById('write-hint-btn-label');
+            const hintsContainer = document.getElementById('write-hints-container');
+            const hint1El = document.getElementById('write-hint-1');
+            const hint2El = document.getElementById('write-hint-2');
+
+            hintBtnLabel.textContent = hintLevel >= 2 ? 'Pistas mostradas (2/2)' : `Pedir ayuda / Pista (${hintLevel}/2)`;
+            hintBtn.disabled = hintLevel >= 2;
+            hintBtn.classList.toggle('opacity-60', hintLevel >= 2);
+
+            if (hintLevel > 0) {
+                hintsContainer.classList.remove('hidden');
+                if (hintLevel >= 1) {
+                    hint1El.classList.remove('hidden');
+                    document.getElementById('write-hint-1-text').textContent = fig.definition;
+                } else {
+                    hint1El.classList.add('hidden');
+                }
+                if (hintLevel >= 2) {
+                    hint2El.classList.remove('hidden');
+                    const firstLetter = fig.name.charAt(0).toUpperCase();
+                    const wordCount = fig.name.split(' ').length;
+                    document.getElementById('write-hint-2-text').textContent =
+                        `${fig.hintClue} (Empieza por la letra «${firstLetter}» · ${fig.categoryLabel}).`;
+                } else {
+                    hint2El.classList.add('hidden');
+                }
+            } else {
+                hintsContainer.classList.add('hidden');
+                hint1El.classList.add('hidden');
+                hint2El.classList.add('hidden');
+            }
+
+            // Input & Submit state
+            const inputEl = document.getElementById('write-answer-input');
+            const submitBtn = document.getElementById('write-submit-btn');
+            const fbBox = document.getElementById('write-feedback-box');
+            const fbTitle = document.getElementById('write-feedback-title');
+            const fbCorrectAns = document.getElementById('write-feedback-correct-answer');
+            const fbExp = document.getElementById('write-feedback-explanation');
+
+            if (existing) {
+                inputEl.value = existing.userText;
+                inputEl.disabled = true;
+                submitBtn.disabled = true;
+
+                fbBox.classList.remove('hidden');
+                if (existing.isCorrect) {
+                    inputEl.className = 'flex-grow px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 text-base font-bold text-emerald-900';
+                    fbBox.className = 'rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-sm space-y-1.5 fade-in';
+                    fbTitle.className = 'flex items-center gap-2 font-bold text-base text-emerald-800';
+                    fbTitle.textContent = '🎉 ¡Excelente! Respuesta correcta';
+                    fbCorrectAns.textContent = `Figura retórica: ${fig.name}`;
+                } else {
+                    inputEl.className = 'flex-grow px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50/50 text-base font-bold text-rose-900';
+                    fbBox.className = 'rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-sm space-y-1.5 fade-in';
+                    fbTitle.className = 'flex items-center gap-2 font-bold text-base text-rose-800';
+                    fbTitle.textContent = '❌ No es correcto';
+                    fbCorrectAns.textContent = `La respuesta correcta era: ${fig.name}`;
+                }
+                fbExp.textContent = q.explanation;
+            } else {
+                inputEl.value = '';
+                inputEl.disabled = false;
+                submitBtn.disabled = false;
+                inputEl.className = 'flex-grow px-4 py-3 rounded-xl border-2 border-slate-200 text-base font-medium text-slate-900 focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-50 transition';
+                fbBox.classList.add('hidden');
+                setTimeout(() => inputEl.focus(), 50);
+            }
+
+            document.getElementById('write-prev-btn').disabled = writeCurrentIndex === 0;
+            document.getElementById('write-next-label').textContent =
+                writeCurrentIndex === writeDeck.length - 1 ? 'Ver resultados' : 'Siguiente';
+
+            updateWriteStats();
+        }
+
+        function revealNextWriteHint() {
+            const q = writeDeck[writeCurrentIndex];
+            const currentLevel = writeHintsLevel[q.id] || 0;
+            if (currentLevel < 2) {
+                writeHintsLevel[q.id] = currentLevel + 1;
+                renderWriteQuestion();
+            }
+        }
+
+        function handleWriteSubmit(event) {
+            event.preventDefault();
+            const q = writeDeck[writeCurrentIndex];
+            if (writeAnswers[q.id]) return;
+
+            const inputEl = document.getElementById('write-answer-input');
+            const rawText = inputEl.value.trim();
+            if (!rawText) {
+                inputEl.focus();
+                return;
+            }
+
+            const normalizedInput = normalizeText(rawText);
+            const fig = getFigureById(q.correctId);
+            const validAliases = fig.aliases.map(a => normalizeText(a));
+            const isCorrect = validAliases.includes(normalizedInput);
+
+            writeAnswers[q.id] = {
+                userText: rawText,
+                isCorrect
+            };
+
+            renderWriteQuestion();
+        }
+
+        function nextWriteQuestion() {
+            if (writeCurrentIndex < writeDeck.length) {
+                writeCurrentIndex++;
+                renderWriteQuestion();
+            }
+        }
+
+        function prevWriteQuestion() {
+            if (writeCurrentIndex > 0) {
+                writeCurrentIndex--;
+                renderWriteQuestion();
+            }
+        }
+
+        function jumpToWriteQuestion(idx) {
+            writeCurrentIndex = idx;
+            renderWriteQuestion();
+        }
+
+        function toggleWriteNavigator() {
+            document.getElementById('write-navigator-panel').classList.toggle('hidden');
+        }
+
+        function renderWriteNavigator() {
+            const grid = document.getElementById('write-navigator-grid');
+            grid.innerHTML = writeDeck.map((q, idx) => {
+                const ans = writeAnswers[q.id];
+                let cls = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                if (ans) {
+                    cls = ans.isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+                }
+                if (idx === writeCurrentIndex) {
+                    cls += ' ring-2 ring-indigo-600 ring-offset-1 font-extrabold';
+                }
+                return `
+                    <button onclick="jumpToWriteQuestion(${idx})" class="h-8 rounded-lg text-xs font-semibold transition ${cls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function shuffleWriteQuestions() {
+            for (let i = writeDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [writeDeck[i], writeDeck[j]] = [writeDeck[j], writeDeck[i]];
+            }
+            writeCurrentIndex = 0;
+            renderWriteQuestion();
+        }
+
+        function startWriteWrongOnly() {
+            const wrongExercises = WRITE_QUESTIONS.filter(q => writeAnswers[q.id] && !writeAnswers[q.id].isCorrect);
+            if (wrongExercises.length === 0) return;
+
+            writeWrongOnlyMode = true;
+            writeDeck = wrongExercises.map(q => ({ ...q }));
+            wrongExercises.forEach(q => {
+                delete writeAnswers[q.id];
+                delete writeHintsLevel[q.id];
+            });
+            writeCurrentIndex = 0;
+            document.getElementById('write-mode-badge').textContent = `Modo: Repaso de falladas (${writeDeck.length})`;
+            renderWriteQuestion();
+        }
+
+        function resetWrite() {
+            writeWrongOnlyMode = false;
+            writeDeck = WRITE_QUESTIONS.map(q => ({ ...q }));
+            writeAnswers = {};
+            writeHintsLevel = {};
+            writeCurrentIndex = 0;
+            document.getElementById('write-mode-badge').textContent = 'Tolerante a tildes y mayúsculas';
+            renderWriteQuestion();
+        }
+
+        function showWriteSummary() {
+            const total = writeDeck.length;
+            const correct = writeDeck.filter(q => writeAnswers[q.id]?.isCorrect).length;
+            const wrong = writeDeck.filter(q => writeAnswers[q.id] && !writeAnswers[q.id].isCorrect).length;
+            const grade = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+
+            document.getElementById('summary-write-total').textContent = `${correct + wrong} / ${total}`;
+            document.getElementById('summary-write-correct').textContent = correct;
+            document.getElementById('summary-write-wrong').textContent = wrong;
+            document.getElementById('summary-write-grade').textContent = `${grade} / 10`;
+
+            const retryBtn = document.getElementById('summary-write-retry-wrong-btn');
+            retryBtn.classList.toggle('hidden', wrong === 0);
+        }
+
+        // =========================================================================
+        // 9. INICIALIZACIÓN AL CARGAR LA PÁGINA
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStudySection();
+            renderTestQuestion();
+            renderWriteQuestion();
+        });
+    </script>
+</body>
+</html>
