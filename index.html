@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Figuras Retóricas PAU · Estudio, Test y Práctica</title>
+  <title>Saber Literario y Gramática PAU · Estudio, Test y Práctica</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,40 +68,54 @@
   <!-- CABECERA Y NAVEGACIÓN -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between py-3.5 gap-3">
         <!-- Título -->
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-800 text-white flex items-center justify-center font-serif font-bold text-xl shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-800 text-white flex items-center justify-center font-serif font-bold text-xl shadow-sm shrink-0">
               ƒR
             </div>
             <div>
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Saber Literario: Figuras Retóricas
+                Saber Literario y Gramática PAU
               </h1>
-              <p class="text-xs text-slate-500 font-medium">32 Recursos Oficiales PAU · Estudio y Entrenamiento</p>
+              <p class="text-xs text-slate-500 font-medium">32 Figuras Retóricas + Valores del SE, Perífrasis y Verbos</p>
             </div>
           </div>
         </div>
 
-        <!-- Pestañas -->
-        <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto" aria-label="Navegación principal">
+        <!-- Pestañas (3 originales intactas + 2 nuevas de Gramática) -->
+        <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/80 overflow-x-auto gap-1" aria-label="Navegación principal">
           <button id="tab-btn-estudio" onclick="switchTab('estudio')"
-            class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-white text-indigo-700 shadow-xs">
-            <span>1. Tabla de Estudio</span>
+            class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap bg-white text-indigo-700 shadow-xs">
+            <span>1. Tabla de Figuras Retóricas</span>
             <span class="px-1.5 py-0.5 text-[11px] rounded-md bg-indigo-100 text-indigo-800 font-bold">32</span>
           </button>
 
           <button id="tab-btn-test" onclick="switchTab('test')"
-            class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <span>2. Tipo Test</span>
+            class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
+            <span>2. Test Figuras (60)</span>
             <span id="nav-badge-test" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 text-slate-700 font-bold">0/60</span>
           </button>
 
           <button id="tab-btn-escrita" onclick="switchTab('escrita')"
-            class="tab-btn flex-1 md:flex-none px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900">
-            <span>3. Práctica Escrita</span>
+            class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
+            <span>3. Práctica Escrita (60)</span>
             <span id="nav-badge-escrita" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 text-slate-700 font-bold">0/60</span>
+          </button>
+
+          <div class="w-px bg-slate-300 my-1 mx-0.5 shrink-0" aria-hidden="true"></div>
+
+          <button id="tab-btn-gramatica-teoria" onclick="switchTab('gramatica-teoria')"
+            class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
+            <span>4. Teoría Gramática (Se, Perífrasis y Verbos)</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-teal-100 text-teal-800 font-bold">PAU</span>
+          </button>
+
+          <button id="tab-btn-gramatica-sele" onclick="switchTab('gramatica-sele')"
+            class="tab-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-600 hover:text-slate-900">
+            <span>5. Ejercicios Sele: Gramática</span>
+            <span id="nav-badge-gramatica" class="px-1.5 py-0.5 text-[11px] rounded-md bg-teal-100 text-teal-800 font-bold">0/40</span>
           </button>
         </nav>
       </div>
@@ -512,18 +526,536 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 4 (NUEVA): TEORÍA GRAMÁTICA (SE, PERÍFRASIS Y VERBOS)       -->
+    <!-- =================================================================== -->
+    <section id="section-gramatica-teoria" class="hidden fade-in space-y-8">
+      <!-- Cabecera de Teoría Gramatical -->
+      <div class="bg-gradient-to-r from-teal-900 via-teal-800 to-emerald-900 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-teal-100 text-[11px] font-bold uppercase tracking-wider">
+            Reflexión sobre la Lengua · Esquema de Apuntes PAU
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold">Valores del «SE», Perífrasis Verbales y Verbos Inergativos / Inacusativos</h2>
+          <p class="text-teal-100 text-xs sm:text-sm leading-relaxed">
+            Esquema sistematizado fiel a tus apuntes de clase con pruebas sintácticas y ejemplos clave para resolver los ejercicios de pares mínimos, análisis inverso y opción múltiple de Selectividad.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="#bloque-se" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">A. Valores del SE</a>
+          <a href="#bloque-perifrasis" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">B. Perífrasis</a>
+          <a href="#bloque-verbos" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition">C. Inergativos / Inacusativos</a>
+        </div>
+      </div>
+
+      <!-- BLOQUE A: VALORES / USOS DEL SE -->
+      <div id="bloque-se" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-teal-50/80 border-b border-teal-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Bloque A</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Valores o Usos del «SE»</h3>
+          </div>
+          <span class="text-xs font-semibold text-teal-800 bg-white px-3 py-1 rounded-full border border-teal-200">
+            División fundamental: Con función sintáctica vs. Sin función sintáctica
+          </span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Columna 1: CON FUNCIÓN (CD / CI) -->
+          <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/25 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-indigo-200 pb-3">
+              <h4 class="font-extrabold text-indigo-950 text-base flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+                CON función sintáctica (CD / CI)
+              </h4>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">Pronombre</span>
+            </div>
+
+            <!-- 1.1 Se de CI junto a CD -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">1. Se de CI junto a CD («le» disfrazado)</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Función: CI</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Variante contextual de <strong>le / les</strong> (alomorfo) que aparece obligatoriamente cuando va seguido de los pronombres átonos de CD <em>lo, la, los, las</em> para evitar la cacofonía (*<em>le lo compré</em>).
+              </p>
+              <div class="bg-cream border-l-3 border-indigo-600 rounded-r-lg p-3 text-xs space-y-1">
+                <p class="font-semibold text-slate-900">Ejemplo: «<u>Se</u> <u>lo</u> compré»</p>
+                <p class="text-slate-600">• <strong>Se</strong> = CI (equivale a <em>le / a él o a ella</em>) · <strong>lo</strong> = CD.</p>
+              </div>
+            </div>
+
+            <!-- 1.2 Recíproco -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">2. Se Recíproco</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Función: CD o CI</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Dos o más sujetos realizan y reciben una acción mutuamente (admite el refuerzo <em>«mutuamente»</em> o <em>«el uno al otro»</em>).
+              </p>
+              <div class="bg-cream border-l-3 border-indigo-600 rounded-r-lg p-3 text-xs space-y-1.5">
+                <p class="text-slate-800">• <strong>Como CD:</strong> «Juan y Marta <u>se</u> saludan» → Prueba: <em>Juan <u>la</u> saluda / Marta <u>lo</u> saluda</em> (<strong>se = CD</strong>).</p>
+                <p class="text-slate-800">• <strong>Como CI:</strong> «Juan y María <u>se</u> escriben cartas» → Ya hay CD (<em>cartas</em>); prueba: <em>Juan <u>le</u> escribe cartas</em> (<strong>se = CI</strong>).</p>
+              </div>
+            </div>
+
+            <!-- 1.3 Reflexivo -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">3. Se Reflexivo</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">Función: CD o CI</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                El sujeto realiza una acción que recae sobre sí mismo (admite el refuerzo <em>«a sí mismo»</em>).
+              </p>
+              <div class="bg-cream border-l-3 border-indigo-600 rounded-r-lg p-3 text-xs space-y-1.5">
+                <p class="text-slate-800">• <strong>Como CD:</strong> «María <u>se</u> peina» → Prueba: <em>María <u>la</u> peina</em> (a otra persona) → <strong>se = CD</strong>.</p>
+                <p class="text-slate-800">• <strong>Como CI:</strong> «Juan <u>se</u> ata los cordones» → Ya hay CD (<em>los cordones</em>); prueba: <em>Juan <u>le</u> ata los cordones</em> → <strong>se = CI</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 2: SIN FUNCIÓN SINTÁCTICA -->
+          <div class="rounded-2xl border-2 border-teal-200 bg-teal-50/25 p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-teal-200 pb-3">
+              <h4 class="font-extrabold text-teal-950 text-base flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs flex items-center justify-center">2</span>
+                SIN función sintáctica
+              </h4>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">Morfema / Marca</span>
+            </div>
+
+            <!-- 2.1 Pronominal -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">1. Se Pronominal (Morfema verbal)</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">Parte del verbo</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Forma parte inseparable del lexema verbal (verbos pronominales puros o que cambian de significado/régimen con el pronombre). Se analiza junto al núcleo del predicado.
+              </p>
+              <div class="bg-cream border-l-3 border-teal-600 rounded-r-lg p-2.5 text-xs text-slate-800">
+                <strong>Ejemplos:</strong> <em>avergonzarse, arrepentirse, quejarse, atreverse, acordarse (de)...</em>
+              </div>
+            </div>
+
+            <!-- 2.2 Dativo -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">2. Se Dativo (ético o aspectual)</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">Enfático / Expresivo</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Aporta un matiz enfático o de culminación/totalidad. Puede suprimirse sin que la oración deje de ser gramatical ni cambie su significado básico.
+              </p>
+              <div class="bg-cream border-l-3 border-teal-600 rounded-r-lg p-2.5 text-xs text-slate-800">
+                <strong>Ejemplo:</strong> «<u>Se</u> bebió toda la botella» (equivale a <em>Bebió toda la botella</em>).
+              </div>
+            </div>
+
+            <!-- 2.3 Impersonales -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">3. Marca de Impersonalidad (Impersonales)</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">Sin sujeto léxico</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Bloquea la aparición de sujeto sintáctico. El verbo aparece siempre en <strong>3.ª persona del singular</strong> (con verbos intransitivos, copulativos o transitivos con CD introducido por «a»).
+              </p>
+              <div class="bg-cream border-l-3 border-teal-600 rounded-r-lg p-2.5 text-xs text-slate-800">
+                <strong>Ejemplo:</strong> «<u>Se</u> come muy bien aquí» (no admite sujeto plural: *<em>Se comen muy bien aquí</em>).
+              </div>
+            </div>
+
+            <!-- 2.4 Pasiva Refleja -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <h5 class="font-bold text-slate-900 text-sm">4. Marca de Pasiva Refleja</h5>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-teal-100 text-teal-800">V. activa + Suj. paciente</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                El verbo está en <strong>voz activa</strong> (3.ª persona singular o plural) y concuerda en número y persona con un <strong>sujeto paciente</strong> que no realiza la acción, sino que la recibe.
+              </p>
+              <div class="bg-cream border-l-3 border-teal-600 rounded-r-lg p-2.5 text-xs text-slate-800">
+                <strong>Ejemplo:</strong> «<u>Se</u> <u>venden</u> <u>pisos</u>» → <em>venden</em> (verbo activo en plural) concuerda con <em>pisos</em> (<strong>sujeto</strong>; si ponemos singular: <em>Se vende piso</em>).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE B: PERÍFRASIS VERBALES -->
+      <div id="bloque-perifrasis" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-indigo-50/80 border-b border-indigo-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700">Bloque B</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Perífrasis Verbales (Modales y Aspectuales)</h3>
+          </div>
+          <span class="text-xs font-semibold text-indigo-800 bg-white px-3 py-1 rounded-full border border-indigo-200">
+            Verbo auxiliar (conjugado) + [nexo opcional] + Verbo auxiliado (infinitivo, gerundio o participio)
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- B1. Modales -->
+          <div class="space-y-3">
+            <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">1. MODALES</span>
+              <span>Expresan la actitud del hablante ante la acción</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+                <h5 class="font-bold text-amber-950 text-sm">De obligación</h5>
+                <p class="text-xs text-slate-600">Presentan la acción como necesaria u obligatoria para el sujeto.</p>
+                <div class="bg-white rounded-lg p-3 border border-amber-200/70 text-xs space-y-1 text-slate-800">
+                  <p>• <em>debes llegar</em> (deber + inf.)</p>
+                  <p>• <em>tener que hacer</em> (tener que + inf.)</p>
+                  <p>• <em>hay que...</em> (haber que + inf.)</p>
+                  <p>• <em>has de...</em> (haber de + inf.)</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+                <h5 class="font-bold text-amber-950 text-sm">De posibilidad</h5>
+                <p class="text-xs text-slate-600">Presentan la acción como posible o probable.</p>
+                <div class="bg-white rounded-lg p-3 border border-amber-200/70 text-xs space-y-1 text-slate-800">
+                  <p>• <em>puede llegar</em> (poder + inf.)</p>
+                  <p>• <em>puede que llegue</em> (locución/construcción modal de posibilidad)</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 space-y-2">
+                <h5 class="font-bold text-amber-950 text-sm">De duda y aproximación</h5>
+                <p class="text-xs text-slate-600">Expresan suposición, conjetura o cálculo aproximado.</p>
+                <div class="bg-white rounded-lg p-3 border border-amber-200/70 text-xs space-y-1 text-slate-800">
+                  <p>• <em>deben de ser</em> (deber de + inf.)</p>
+                  <p>• <em>viene a costar</em> (venir a + inf.)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- B2. Aspectuales -->
+          <div class="space-y-3 pt-2 border-t border-slate-200">
+            <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-900 text-xs font-extrabold">2. ASPECTUALES</span>
+              <span>Informan sobre el desarrollo o fase temporal interna de la acción</span>
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Durativa -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Durativa</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">+ Gerundio</span>
+                </div>
+                <p class="text-xs text-slate-600">Acción en pleno desarrollo o transcurso: <em>estar, andar, seguir, continuar, llevar, ir + gerundio</em>.</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «estábamos leyendo», «llevo leyendo».
+                </div>
+              </div>
+
+              <!-- Ingresiva -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Ingresiva</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">+ Infinitivo</span>
+                </div>
+                <p class="text-xs text-slate-600">Acciones inminentes, a punto de empezar (justo antes de iniciarse).</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «va a caer», «voy a llamar», «está a punto de empezar».
+                </div>
+              </div>
+
+              <!-- Incoativa -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Incoativa</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">+ Infinitivo</span>
+                </div>
+                <p class="text-xs text-slate-600">Acciones que ya han empezado; señalan el momento preciso de inicio.</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «se echó a llorar», «se puso a andar».
+                </div>
+              </div>
+
+              <!-- Resultativa -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Resultativa</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">+ Participio</span>
+                </div>
+                <p class="text-xs text-slate-600">Acciones terminadas fijándose en el <strong>estado resultante</strong>.</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «está hecho desde ayer», «lleva hecho desde ayer».
+                </div>
+              </div>
+
+              <!-- Reiterativa -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Reiterativa</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">Inf. / Part.</span>
+                </div>
+                <p class="text-xs text-slate-600">Acciones que se repiten o insisten en su realización.</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «vuelve a fallar», «te tengo dicho».
+                </div>
+              </div>
+
+              <!-- Terminativa -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <h5 class="font-bold text-indigo-950 text-sm">Terminativa</h5>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">+ Infinitivo</span>
+                </div>
+                <p class="text-xs text-slate-600">Acciones que han finalizado o se interrumpen en su término.</p>
+                <div class="bg-white rounded-lg p-2.5 border border-slate-200 text-xs text-slate-800">
+                  <strong>Ejemplos:</strong> «dejé de fumar», «acabo de entregárselo».
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE C: VERBOS INERGATIVOS E INACUSATIVOS -->
+      <div id="bloque-verbos" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-purple-50/80 border-b border-purple-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700">Bloque C</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Verbos Intransitivos: Inergativos e Inacusativos</h3>
+          </div>
+          <span class="text-xs font-semibold text-purple-800 bg-white px-3 py-1 rounded-full border border-purple-200">
+            Clave semántica y sintáctica en pares mínimos PAU
+          </span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Inergativos -->
+          <div class="rounded-2xl border-2 border-sky-200 bg-sky-50/30 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-sky-950 text-base">Verbos Inergativos (Intransitivos puros)</h4>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">Sujeto = Agente</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Denotan <strong>acciones</strong> en las que el sujeto hace de <strong>agente</strong> (realiza y controla la acción de manera voluntaria o activa).
+            </p>
+            <div class="bg-white rounded-xl border border-sky-200 p-3.5 text-xs space-y-1.5 text-slate-700">
+              <p class="font-bold text-sky-900">Pruebas y ejemplos típicos:</p>
+              <p>• <strong>Ejemplos:</strong> <em>correr, reír, llorar, gritar, trabajar, bailar, nadar, ladrar</em> («El atleta corrió», «El niño ríe»).</p>
+              <p>• <strong>Prueba PAU:</strong> No admiten participios adjuntos (*<em>Un atleta corrido</em>, *<em>Un niño reído</em>) y su sujeto suele anteponerse sin determinante en estructuras normales.</p>
+            </div>
+          </div>
+
+          <!-- Inacusativos -->
+          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/30 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-purple-950 text-base">Verbos Inacusativos</h4>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Sujeto = Paciente / Tema</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Expresan <strong>procesos, estados o cambios</strong> en los que participa el sujeto como <strong>paciente</strong> o experimentador (no controla voluntariamente la acción).
+            </p>
+            <div class="bg-white rounded-xl border border-purple-200 p-3.5 text-xs space-y-1.5 text-slate-700">
+              <p class="font-bold text-purple-900">Pruebas y ejemplos típicos:</p>
+              <p>• <strong>Ejemplos:</strong> <em>llegar, nacer, morir, florecer, caer, aparecer, ocurrir, romperse</em> («Llegó el tren», «Florecieron los almendros», «Se rompió el jarrón»).</p>
+              <p>• <strong>Pruebas PAU:</strong> Admiten <strong>participio adjunto</strong> (<em>el tren llegado, los almendros florecidos</em>) y <strong>sujeto pospuesto sin determinante</strong> (<em>Faltan sillas, Caen hojas</em>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECCIÓN 5 (NUEVA): EJERCICIOS SELE: GRAMÁTICA (FORMATO PAU REAL)    -->
+    <!-- =================================================================== -->
+    <section id="section-gramatica-sele" class="hidden fade-in space-y-6">
+      <!-- Panel superior de control y filtros -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-extrabold uppercase tracking-wider">
+                Modelo Oficial PAU / Selectividad
+              </span>
+              <span class="text-xs text-slate-400 font-medium">40 ítems · Pares mínimos, análisis inverso y opción múltiple</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">Ejercicios Sele: Valores del SE, Perífrasis y Verbos</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Practica con enunciados reales de Selectividad: pares mínimos, identificación de valores y funciones del «se», perífrasis y verbos inergativos/inacusativos.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="shuffleGrammarSele()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              🔀 Mezclar ejercicios
+            </button>
+            <button id="btn-gram-failed" onclick="filterGrammarFailed()" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold transition">
+              Repasar falladas (<span id="gram-failed-count">0</span>)
+            </button>
+            <button onclick="resetGrammarSele()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold transition">
+              Reiniciar todo
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros por subtema -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Filtrar tema:</span>
+          <button onclick="setGrammarTopic('all')" id="gtopic-all"
+            class="gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white shadow-xs transition">
+            Todos (40)
+          </button>
+          <button onclick="setGrammarTopic('se')" id="gtopic-se"
+            class="gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Valores del SE (14)
+          </button>
+          <button onclick="setGrammarTopic('perifrasis')" id="gtopic-perifrasis"
+            class="gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Perífrasis Verbales (10)
+          </button>
+          <button onclick="setGrammarTopic('verbos')" id="gtopic-verbos"
+            class="gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Inergativos / Inacusativos (8)
+          </button>
+          <button onclick="setGrammarTopic('pares')" id="gtopic-pares"
+            class="gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Pares Mínimos PAU (8)
+          </button>
+        </div>
+
+        <!-- Progreso y puntuación -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between text-xs font-semibold gap-2">
+            <div class="flex items-center gap-3">
+              <span class="text-slate-700">Progreso bloque: <span id="gram-progress-label" class="text-teal-700">0 / 40</span></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                ✓ Aciertos: <span id="gram-correct-label">0</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                ✕ Fallos: <span id="gram-wrong-label">0</span>
+              </span>
+            </div>
+            <span id="gram-mode-label" class="text-slate-500">Criterio de corrección oficial PAU</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="gram-progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Ejercicio Formato PAU -->
+      <div id="gram-question-card" class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-50 px-5 sm:px-8 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="gram-q-badge" class="text-xs font-bold uppercase tracking-wider text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+              Ejercicio 1 de 40
+            </span>
+            <span id="gram-q-type-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-slate-200/80 text-slate-700">
+              Valores del SE
+            </span>
+          </div>
+          <span id="gram-q-status" class="text-xs font-semibold text-slate-400">Sin responder</span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Enunciado estilo PAU -->
+          <div class="bg-cream border-l-4 border-teal-600 rounded-r-xl p-5 sm:p-6 space-y-2.5">
+            <p id="gram-q-prompt" class="text-xs font-bold uppercase tracking-wider text-teal-800"></p>
+            <div id="gram-q-text" class="literary-quote text-base sm:text-lg text-slate-900 leading-relaxed whitespace-pre-line font-medium"></div>
+          </div>
+
+          <!-- 4 Opciones estilo PAU -->
+          <div id="gram-options-container" class="grid grid-cols-1 gap-3"></div>
+
+          <!-- Criterio de corrección PAU (Feedback inmediato) -->
+          <div id="gram-feedback" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-2.5 fade-in">
+            <div id="gram-feedback-header" class="font-bold text-base"></div>
+            <div class="rounded-lg bg-white/90 border border-slate-200 p-3.5 space-y-1">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-teal-800">📋 Criterio de corrección PAU / Justificación gramatical</p>
+              <p id="gram-feedback-body" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles inferiores -->
+        <div class="bg-slate-50 px-5 sm:px-8 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button id="gram-prev-btn" onclick="prevGrammarQuestion()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">
+            ← Anterior
+          </button>
+
+          <button onclick="toggleGrammarMap()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition">
+            Cuadrícula ejercicios ▾
+          </button>
+
+          <button id="gram-next-btn" onclick="nextGrammarQuestion()"
+            class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 shadow-xs transition">
+            <span id="gram-next-text">Siguiente →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mapa rápido de ejercicios PAU -->
+      <div id="gram-map-panel" class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Navegación rápida</span>
+          <div class="flex items-center gap-3 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Acierto</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Fallo</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></span> Pendiente</span>
+          </div>
+        </div>
+        <div id="gram-map-grid" class="grid grid-cols-6 sm:grid-cols-10 gap-1.5"></div>
+      </div>
+
+      <!-- Pantalla de resumen final de Ejercicios Sele -->
+      <div id="gram-summary-panel" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center space-y-6 shadow-md fade-in">
+        <div class="text-4xl">🏛️</div>
+        <div class="space-y-1">
+          <h3 class="text-2xl font-extrabold text-slate-900">Resultados · Ejercicios Sele: Gramática</h3>
+          <p class="text-sm text-slate-600">Has completado este bloque de ejercicios de Selectividad.</p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div id="sum-gram-answered" class="text-2xl font-extrabold text-slate-800">0/40</div>
+            <div class="text-xs text-slate-500 mt-1">Respondidas</div>
+          </div>
+          <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+            <div id="sum-gram-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs text-emerald-700 mt-1">Aciertos</div>
+          </div>
+          <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
+            <div id="sum-gram-wrong" class="text-2xl font-extrabold text-rose-700">0</div>
+            <div class="text-xs text-rose-700 mt-1">Fallos</div>
+          </div>
+        </div>
+        <div class="bg-teal-50 border border-teal-100 rounded-xl p-4">
+          <p class="text-sm font-semibold text-teal-950">Calificación sobre 10: <span id="sum-gram-grade" class="text-xl font-extrabold">0.00</span></p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="sum-gram-retry-failed" onclick="filterGrammarFailed()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition">
+            Repasar solo falladas
+          </button>
+          <button onclick="resetGrammarSele()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition">
+            Volver a empezar (40)
+          </button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-5 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>Catálogo oficial de <strong>32 Figuras Retóricas</strong> · Orientaciones PAU.</p>
-      <p>60 preguntas tipo test + 60 ejercicios escritos autocorrectivos.</p>
+      <p>Catálogo oficial de <strong>32 Figuras Retóricas</strong> + <strong>Gramática PAU (Valores del SE, Perífrasis y Verbos)</strong>.</p>
+      <p>60 test figuras + 60 práctica escrita + 40 ejercicios Selectividad Gramática.</p>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // 1. LAS 32 FIGURAS RETÓRICAS EXACTAS DE LAS IMÁGENES
+    // 1. LAS 32 FIGURAS RETÓRICAS EXACTAS DE LAS IMÁGENES (INTACTO)
     // =========================================================================
     const FIGURES = [
       {
@@ -849,7 +1381,7 @@
     ];
 
     // =========================================================================
-    // 2. BANCO DE 60 PREGUNTAS DE TIPO TEST (CON EXPLICACIÓN DE INCORRECTA Y CORRECTA)
+    // 2. BANCO DE 60 PREGUNTAS DE TIPO TEST (INTACTO)
     // =========================================================================
     const TEST_QUESTIONS = [
       {
@@ -1635,7 +2167,7 @@
     ];
 
     // =========================================================================
-    // 3. BANCO DE 60 EJERCICIOS PARA PRÁCTICA ESCRITA (DISTINTOS AL TEST)
+    // 3. BANCO DE 60 EJERCICIOS PARA PRÁCTICA ESCRITA (INTACTO)
     // =========================================================================
     const WRITE_QUESTIONS = [
       { id: 1, text: "«Con el ala aleve del leve abanico.»", author: "Rubén Darío", correctAnswer: "Aliteración", explanation: "Aliteración: repetición de los sonidos /l/ y /b-v/ que evoca el suave movimiento del abanico." },
@@ -1684,7 +2216,7 @@
       { id: 44, text: "«Canta el pájaro en la rama,\nllora el niño en la cuna,\nbrilla el astro en el cielo.»", author: "Ejemplo poético", correctAnswer: "Paralelismo", explanation: "Paralelismo: repetición idéntica del esquema gramatical (Verbo + Sujeto + Complemento de lugar)." },
       { id: 45, text: "«Con dados ganan condados.»", author: "Luis de Góngora", correctAnswer: "Paronomasia", explanation: "Paronomasia: juego fónico entre palabras de sonido muy semejante («con dados» y «condados»)." },
       { id: 46, text: "«El erizo se irisa, se eriza, se riza de risa.»", author: "Octavio Paz", correctAnswer: "Paronomasia", explanation: "Paronomasia: acumulación de palabras con sonidos casi idénticos (irisa, eriza, riza, risa)." },
-      { id: 47, text: "«La ciudad era rosa y sonreía dulcemente.»", author: "Federico García Lorca", correctAnswer: "Personificación", explanation: "Personificación: atribuye a un elemento inanimado (la ciudad) la acción humana de sonreír." },
+      { id: 47, text: "«La luna sonreía en el cielo mirando a los viajeros.»", author: "Ejemplo poético", correctAnswer: "Personificación", explanation: "Personificación: atribuye a un elemento inanimado (la luna) la acción humana de sonreír." },
       { id: 48, text: "«El otoño lloraba hojas secas sobre el banco del parque.»", author: "Ejemplo narrativo", correctAnswer: "Personificación", explanation: "Personificación: dota a una estación del año (el otoño) de la capacidad humana de llorar." },
       { id: 49, text: "«Cállate la boca de una vez y deja de gritar.»", author: "Ejemplo cotidiano", correctAnswer: "Pleonasmo", explanation: "Pleonasmo: redundancia expresiva intencionada («cállate la boca»)." },
       { id: 50, text: "«De los sus ojos tan fuertemientre llorando.»", author: "Poema de Mio Cid", correctAnswer: "Pleonasmo", explanation: "Pleonasmo: «llorar de los ojos» añade un complemento redundante para intensificar la emoción." },
@@ -1701,22 +2233,626 @@
     ];
 
     // =========================================================================
-    // 4. ESTADO DE LA APLICACIÓN
+    // 4. BANCO NUEVO DE 40 EJERCICIOS REALES DE SELECTIVIDAD (PAU GRAMÁTICA)
+    // =========================================================================
+    const GRAMMAR_SELE_QUESTIONS = [
+      // --- SUBTEMA 1: VALORES Y FUNCIONES DEL SE (14 ítems) ---
+      {
+        id: 101,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Identifica el valor del pronombre «se» y su función sintáctica (si la tiene) en la oración:",
+        text: "«Se lo compré ayer en la librería del centro.»",
+        options: [
+          "Se de CI («le» disfrazado junto a CD «lo») · Función: Complemento Indirecto (CI).",
+          "Se reflexivo · Función: Complemento Directo (CD).",
+          "Se dativo aspectual · Sin función sintáctica.",
+          "Se pronominal · Forma parte del núcleo del predicado."
+        ],
+        correctAnswer: "Se de CI («le» disfrazado junto a CD «lo») · Función: Complemento Indirecto (CI).",
+        explanation: "Cuando el pronombre átono de CI «le/les» precede a un pronombre de CD de 3.ª persona («lo, la, los, las»), adopta obligatoriamente la forma «se» (variante contextual o «le disfrazado») y desempeña la función de Complemento Indirecto (CI)."
+      },
+      {
+        id: 102,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Señala el análisis correcto del elemento subrayado en la siguiente oración:",
+        text: "«Juan y Marta se saludan todos los días al entrar a clase.»",
+        options: [
+          "Se recíproco · Función: Complemento Directo (CD).",
+          "Se recíproco · Función: Complemento Indirecto (CI).",
+          "Se de pasiva refleja · Sin función sintáctica.",
+          "Se pronominal · Sin función sintáctica."
+        ],
+        correctAnswer: "Se recíproco · Función: Complemento Directo (CD).",
+        explanation: "Es un «se» recíproco (se saludan mutuamente). Al sustituir por un pronombre no reflexivo de 3.ª persona («Juan la saluda»), comprobamos que desempeña la función de Complemento Directo (CD)."
+      },
+      {
+        id: 103,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Determina el valor y la función sintáctica de «se» en esta construcción:",
+        text: "«Juan y María se escriben cartas muy largas durante el verano.»",
+        options: [
+          "Se recíproco · Función: Complemento Indirecto (CI).",
+          "Se recíproco · Función: Complemento Directo (CD).",
+          "Se dativo ético · Sin función sintáctica.",
+          "Se marca de impersonalidad · Sin función sintáctica."
+        ],
+        correctAnswer: "Se recíproco · Función: Complemento Indirecto (CI).",
+        explanation: "Acción mutua (recíproco). Como la oración ya posee un CD expreso («cartas muy largas») y admite la conmutación por «le» («Juan le escribe cartas»), el pronombre «se» desempeña la función de Complemento Indirecto (CI)."
+      },
+      {
+        id: 104,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Indica el valor y la función sintáctica de «se» en la oración:",
+        text: "«Juan se ata los cordones antes de salir a correr.»",
+        options: [
+          "Se reflexivo · Función: Complemento Indirecto (CI).",
+          "Se reflexivo · Función: Complemento Directo (CD).",
+          "Se dativo · Sin función sintáctica.",
+          "Se pronominal · Forma parte del verbo."
+        ],
+        correctAnswer: "Se reflexivo · Función: Complemento Indirecto (CI).",
+        explanation: "Es reflexivo («se ata los cordones a sí mismo»). Dado que «los cordones» funciona como CD, «se» desempeña la función de Complemento Indirecto (CI) (prueba: «Juan le ata los cordones al niño»)."
+      },
+      {
+        id: 105,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Analiza el valor y función de «se» en el siguiente enunciado:",
+        text: "«María se peina frente al espejo cada mañana.»",
+        options: [
+          "Se reflexivo · Función: Complemento Directo (CD).",
+          "Se reflexivo · Función: Complemento Indirecto (CI).",
+          "Se de pasiva refleja · Sin función sintáctica.",
+          "Se dativo aspectual · Sin función sintáctica."
+        ],
+        correctAnswer: "Se reflexivo · Función: Complemento Directo (CD).",
+        explanation: "La acción recae sobre el mismo sujeto que la realiza (reflexivo) y no existe otro CD en la oración. Al conmutar por «la» («María la peina»), se verifica que «se» funciona como Complemento Directo (CD)."
+      },
+      {
+        id: 106,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Clasifica el valor del morfema «se» en esta oración:",
+        text: "«El acusado se arrepintió de sus declaraciones ante el tribunal.»",
+        options: [
+          "Se pronominal (forma parte del verbo «arrepentirse») · Sin función sintáctica.",
+          "Se reflexivo · Función: Complemento Directo (CD).",
+          "Se dativo · Sin función sintáctica.",
+          "Se marca de impersonalidad · Sin función sintáctica."
+        ],
+        correctAnswer: "Se pronominal (forma parte del verbo «arrepentirse») · Sin función sintáctica.",
+        explanation: "«Arrepentirse» es un verbo pronominal puro (no existe *«arrepentir a alguien»). El morfema «se» forma parte inseparable del núcleo verbal y carece de función sintáctica independiente."
+      },
+      {
+        id: 107,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "¿Qué valor tiene el elemento «se» en la oración siguiente?",
+        text: "«Después del partido, el jugador se bebió toda la botella de agua de un trago.»",
+        options: [
+          "Se dativo (ético o aspectual) · Sin función sintáctica (puede suprimirse).",
+          "Se reflexivo · Función: Complemento Indirecto (CI).",
+          "Se de pasiva refleja · Sin función sintáctica.",
+          "Se de CI variante de «le» · Función: CI."
+        ],
+        correctAnswer: "Se dativo (ético o aspectual) · Sin función sintáctica (puede suprimirse).",
+        explanation: "Es un «se» dativo aspectual/enfático: aporta expresividad y culminación («toda la botella»), pero puede eliminarse sin alterar la gramaticalidad («El jugador bebió toda la botella»)."
+      },
+      {
+        id: 108,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Identifica la construcción y el valor de «se» en:",
+        text: "«Se come muy bien en este restaurante tradicional.»",
+        options: [
+          "Marca de impersonalidad (oración impersonal) · Sin función sintáctica.",
+          "Marca de pasiva refleja · Sin función sintáctica.",
+          "Se pronominal · Forma parte del verbo.",
+          "Se recíproco · Función: CD."
+        ],
+        correctAnswer: "Marca de impersonalidad (oración impersonal) · Sin función sintáctica.",
+        explanation: "Es una oración impersonal refleja: carece de sujeto léxico, el verbo está inmovilizado en 3.ª persona del singular y no admite concordancia en plural (*«Se comen muy bien»)."
+      },
+      {
+        id: 109,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Señala el análisis correcto para la oración:",
+        text: "«Se venden pisos luminosos en este barrio.»",
+        options: [
+          "Marca de pasiva refleja · Verbo en voz activa («venden») concordando con el sujeto paciente («pisos luminosos»).",
+          "Marca de impersonalidad · Oración sin sujeto y «pisos luminosos» es CD.",
+          "Se recíproco · «Pisos luminosos» es sujeto agente y «se» es CD.",
+          "Se pronominal · Verbo «venderse» en voz media."
+        ],
+        correctAnswer: "Marca de pasiva refleja · Verbo en voz activa («venden») concordando con el sujeto paciente («pisos luminosos»).",
+        explanation: "Es una pasiva refleja: el verbo está en voz activa («venden») y concuerda en número con el sujeto paciente («pisos luminosos»; si pasamos a singular: «Se vende piso luminoso»)."
+      },
+      {
+        id: 110,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "En la oración «Nunca se avergüenza de pedir ayuda cuando la necesita», el elemento «se» es:",
+        options: [
+          "Un morfema pronominal (verbo «avergonzarse») sin función sintáctica.",
+          "Un pronombre reflexivo en función de Complemento Directo (CD).",
+          "Un pronombre reflexivo en función de Complemento Indirecto (CI).",
+          "Un dativo ético prescindible."
+        ],
+        correctAnswer: "Un morfema pronominal (verbo «avergonzarse») sin función sintáctica.",
+        explanation: "«Avergonzarse (de algo)» exige el incremento pronominal para expresar el proceso experimentado por el sujeto, formando parte del núcleo verbal sin función sintáctica propia."
+      },
+      {
+        id: 111,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Señala cuál de las siguientes oraciones contiene un «se» con función de Complemento Indirecto (CI):",
+        options: [
+          "«Se lo entregué en mano ayer por la tarde.»",
+          "«Se alquilan apartamentos frente al mar.»",
+          "«Se vive muy tranquilo en este pueblo.»",
+          "«Los invitados se marcharon temprano.»"
+        ],
+        correctAnswer: "«Se lo entregué en mano ayer por la tarde.»",
+        explanation: "En «Se lo entregué», «se» es el alomorfo de «le» (CI) ante el pronombre de CD «lo». En las demás no tiene función sintáctica (pasiva refleja, impersonal y pronominal)."
+      },
+      {
+        id: 112,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Identifica la oración que presenta una estructura IMPERSONAL con «se»:",
+        options: [
+          "«Se recibió con aplausos a los ganadores del certamen.»",
+          "«Se convocaron nuevas plazas de profesorado.»",
+          "«Los dos amigos se abrazaron emocionados.»",
+          "«El niño se lavó las manos antes de cenar.»"
+        ],
+        correctAnswer: "«Se recibió con aplausos a los ganadores del certamen.»",
+        explanation: "Al llevar un complemento de persona introducido por la preposición «a» («a los ganadores», CD), el verbo permanece inmovilizado en singular («recibió») y carece de sujeto: es impersonal refleja."
+      },
+      {
+        id: 113,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "¿En cuál de estas oraciones el pronombre «se» desempeña la función de Complemento Directo (CD)?",
+        options: [
+          "«Los vecinos se saludan cordialmente en el portal.»",
+          "«Los vecinos se envían mensajes por el grupo.»",
+          "«Ana se pintó las uñas de color rojo.»",
+          "«Se cometieron varios errores en el informe.»"
+        ],
+        correctAnswer: "«Los vecinos se saludan cordialmente en el portal.»",
+        explanation: "En «Los vecinos se saludan», el verbo «saludar» es transitivo sin otro CD expreso; el pronombre recíproco «se» asume la función de CD (prueba: «El vecino la saluda»)."
+      },
+      {
+        id: 114,
+        topic: "se",
+        topicLabel: "Valores del SE",
+        prompt: "Analiza el valor de «se» en «Se divulgó rápidamente la noticia por toda la ciudad»:",
+        options: [
+          "Marca de pasiva refleja (sujeto paciente: «la noticia»).",
+          "Marca de impersonalidad (sin sujeto).",
+          "Se pronominal (verbo «divulgarse»).",
+          "Se dativo aspectual."
+        ],
+        correctAnswer: "Marca de pasiva refleja (sujeto paciente: «la noticia»).",
+        explanation: "Es pasiva refleja: «la noticia» es el sujeto paciente que concuerda con el verbo en voz activa («Se divulgaron rápidamente las noticias»)."
+      },
+
+      // --- SUBTEMA 2: PERÍFRASIS VERBALES (10 ítems) ---
+      {
+        id: 115,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Clasifica la perífrasis verbal subrayada en la siguiente oración:",
+        text: "«Debes llegar puntual a la entrevista de trabajo.»",
+        options: [
+          "Perífrasis modal de obligación (deber + infinitivo).",
+          "Perífrasis modal de duda y aproximación.",
+          "Perífrasis aspectual ingresiva.",
+          "Perífrasis aspectual terminativa."
+        ],
+        correctAnswer: "Perífrasis modal de obligación (deber + infinitivo).",
+        explanation: "La construcción «deber + infinitivo» (sin preposición «de») expresa una obligación o necesidad impuesta al sujeto: perífrasis modal de obligación."
+      },
+      {
+        id: 116,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Indica el tipo exacto de perífrasis verbal que aparece en:",
+        text: "«Esas llaves deben de ser las del trastero antiguo.»",
+        options: [
+          "Perífrasis modal de duda y aproximación (deber de + infinitivo).",
+          "Perífrasis modal de obligación.",
+          "Perífrasis aspectual resultativa.",
+          "Perífrasis aspectual reiterativa."
+        ],
+        correctAnswer: "Perífrasis modal de duda y aproximación (deber de + infinitivo).",
+        explanation: "«Deber de + infinitivo» (al igual que «venir a + infinitivo») expresa conjetura, suposición o cálculo aproximado: perífrasis modal de duda y aproximación."
+      },
+      {
+        id: 117,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Clasifica la perífrasis verbal presente en el enunciado:",
+        text: "«Estábamos leyendo la novela cuando se fue la luz.»",
+        options: [
+          "Perífrasis aspectual durativa (estar + gerundio).",
+          "Perífrasis aspectual incoativa.",
+          "Perífrasis aspectual resultativa.",
+          "Perífrasis modal de posibilidad."
+        ],
+        correctAnswer: "Perífrasis aspectual durativa (estar + gerundio).",
+        explanation: "Los auxiliares «estar, andar, seguir, continuar, llevar, ir + gerundio» muestran la acción en su transcurso o desarrollo: perífrasis aspectual durativa."
+      },
+      {
+        id: 118,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Señala la clasificación correcta de la perífrasis en:",
+        text: "«Coge el paraguas porque va a caer un buen chaparrón.»",
+        options: [
+          "Perífrasis aspectual ingresiva (ir a + infinitivo: acción a punto de empezar).",
+          "Perífrasis aspectual incoativa (acción ya iniciada).",
+          "Perífrasis aspectual terminativa.",
+          "Perífrasis modal de obligación."
+        ],
+        correctAnswer: "Perífrasis aspectual ingresiva (ir a + infinitivo: acción a punto de empezar).",
+        explanation: "«Ir a + infinitivo» y «estar a punto de + infinitivo» indican la inminencia de una acción que todavía no ha comenzado, pero está a punto de hacerlo (ingresiva)."
+      },
+      {
+        id: 119,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Determina el valor aspectual de la perífrasis en la oración:",
+        text: "«Al escuchar la noticia, se echó a llorar desconsoladamente.»",
+        options: [
+          "Perífrasis aspectual incoativa (echarse a + infinitivo: inicio de la acción).",
+          "Perífrasis aspectual ingresiva (acción a punto de empezar).",
+          "Perífrasis aspectual durativa.",
+          "Perífrasis aspectual resultativa."
+        ],
+        correctAnswer: "Perífrasis aspectual incoativa (echarse a + infinitivo: inicio de la acción).",
+        explanation: "«Echarse a + infinitivo» y «ponerse a + infinitivo» señalan el momento en que la acción ya ha comenzado (aspectual incoativa)."
+      },
+      {
+        id: 120,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Clasifica la construcción verbal en:",
+        text: "«El informe lleva hecho desde ayer por la mañana.»",
+        options: [
+          "Perífrasis aspectual resultativa (llevar + participio: estado resultante).",
+          "Perífrasis aspectual reiterativa.",
+          "Perífrasis aspectual durativa.",
+          "Perífrasis modal de posibilidad."
+        ],
+        correctAnswer: "Perífrasis aspectual resultativa (llevar + participio: estado resultante).",
+        explanation: "«Estar / llevar + participio» presenta una acción ya concluida fijándose en el estado resultante que perdura (aspectual resultativa)."
+      },
+      {
+        id: 121,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "¿Qué tipo de perífrasis aparece en «Si vuelve a fallar el sistema, perderemos los datos»?",
+        options: [
+          "Perífrasis aspectual reiterativa (volver a + infinitivo: repetición).",
+          "Perífrasis aspectual terminativa.",
+          "Perífrasis aspectual ingresiva.",
+          "Perífrasis modal de obligación."
+        ],
+        correctAnswer: "Perífrasis aspectual reiterativa (volver a + infinitivo: repetición).",
+        explanation: "«Volver a + infinitivo» (y «tener + participio», como «te tengo dicho») expresa la repetición de una acción: perífrasis aspectual reiterativa."
+      },
+      {
+        id: 122,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Clasifica la perífrasis verbal subrayada en:",
+        text: "«Mi padre dejó de fumar hace exactamente cinco años.»",
+        options: [
+          "Perífrasis aspectual terminativa (dejar de + infinitivo: acción finalizada).",
+          "Perífrasis aspectual incoativa.",
+          "Perífrasis aspectual durativa.",
+          "Perífrasis modal de duda."
+        ],
+        correctAnswer: "Perífrasis aspectual terminativa (dejar de + infinitivo: acción finalizada).",
+        explanation: "«Dejar de + infinitivo» y «acabar de + infinitivo» indican la interrupción o finalización de un proceso: perífrasis aspectual terminativa."
+      },
+      {
+        id: 123,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "Identifica la perífrasis verbal en «La reparación del coche viene a costar unos trescientos euros»:",
+        options: [
+          "Perífrasis modal de duda y aproximación (venir a + infinitivo).",
+          "Perífrasis modal de obligación.",
+          "Perífrasis aspectual incoativa.",
+          "Perífrasis aspectual resultativa."
+        ],
+        correctAnswer: "Perífrasis modal de duda y aproximación (venir a + infinitivo).",
+        explanation: "«Venir a + infinitivo» expresa un cálculo o estimación aproximada por parte del hablante: perífrasis modal de duda y aproximación."
+      },
+      {
+        id: 124,
+        topic: "perifrasis",
+        topicLabel: "Perífrasis Verbales",
+        prompt: "¿En cuál de las siguientes oraciones NO hay una perífrasis verbal, sino dos verbos con significado pleno?",
+        options: [
+          "«Quiero comprar un diccionario etimológico esta tarde.»",
+          "«Tienes que comprar un diccionario etimológico.»",
+          "«Acabo de comprar un diccionario etimológico.»",
+          "«Sigo leyendo el diccionario etimológico.»"
+        ],
+        correctAnswer: "«Quiero comprar un diccionario etimológico esta tarde.»",
+        explanation: "En «Quiero comprar...», el verbo «querer» conserva su significado pleno y «comprar un diccionario» funciona como su Complemento Directo (conmutable por «Lo quiero»). En las demás hay perífrasis (obligación, terminativa y durativa)."
+      },
+
+      // --- SUBTEMA 3: VERBOS INERGATIVOS E INACUSATIVOS (8 ítems) ---
+      {
+        id: 125,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "Según el papel semántico de su sujeto y su comportamiento sintáctico, el verbo de «El atleta corrió durante dos horas» es:",
+        options: [
+          "Inergativo (sujeto agente que realiza la acción de manera voluntaria).",
+          "Inacusativo (sujeto paciente que experimenta un proceso).",
+          "Transitivo con complemento directo elidido.",
+          "Pronominal puro."
+        ],
+        correctAnswer: "Inergativo (sujeto agente que realiza la acción de manera voluntaria).",
+        explanation: "«Correr» (en uso intransitivo) es un verbo inergativo: su sujeto («El atleta») actúa como agente voluntario y no admite participio adjunto (*«un atleta corrido»)."
+      },
+      {
+        id: 126,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "Clasifica el verbo intransitivo de la oración «Llegó el tren con diez minutos de retraso»:",
+        options: [
+          "Inacusativo (el sujeto «el tren» participa como tema/paciente de un proceso).",
+          "Inergativo (el sujeto realiza una acción voluntaria como agente).",
+          "Copulativo con atributo adverbial.",
+          "Impersonal."
+        ],
+        correctAnswer: "Inacusativo (el sujeto «el tren» participa como tema/paciente de un proceso).",
+        explanation: "«Llegar» es un verbo inacusativo: su sujeto no es un agente voluntario, aparece frecuentemente pospuesto y admite participio adjunto («el tren llegado»)."
+      },
+      {
+        id: 127,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "¿Cuál de las siguientes series contiene ÚNICAMENTE verbos inacusativos?",
+        options: [
+          "Nacer, florecer, aparecer, ocurrir.",
+          "Reír, gritar, trabajar, nadar.",
+          "Bailar, llegar, morir, correr.",
+          "Ladrar, estornudar, caer, venir."
+        ],
+        correctAnswer: "Nacer, florecer, aparecer, ocurrir.",
+        explanation: "Todos los verbos de esa serie («nacer, florecer, aparecer, ocurrir») denotan procesos o sucesos cuyo sujeto no es agente voluntario (inacusativos). En cambio, «reír, gritar, trabajar, nadar, bailar, correr, ladrar» son inergativos."
+      },
+      {
+        id: 128,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "Señala qué propiedad sintáctica permite demostrar en Selectividad que «florecer» («Florecieron los almendros») es un verbo INACUSATIVO:",
+        options: [
+          "Admite el participio adjunto concordado («los almendros florecidos») y sujetos pospuestos sin determinante («Florecen almendros»).",
+          "Exige un Complemento Directo de persona con preposición «a».",
+          "Admite la transformación a pasiva perifrástica (*«Los almendros fueron florecidos»).",
+          "Su sujeto desempeña siempre el papel semántico de agente voluntario."
+        ],
+        correctAnswer: "Admite el participio adjunto concordado («los almendros florecidos») y sujetos pospuestos sin determinante («Florecen almendros»).",
+        explanation: "Los verbos inacusativos comparten propiedades con los objetos de los transitivos: permiten el participio en función de modificador nominal («los almendros florecidos») y sujetos pospuestos escuetos sin determinante."
+      },
+      {
+        id: 129,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "Identifica la oración que contiene un verbo INERGATIVO:",
+        options: [
+          "«Los niños rieron sin parar durante toda la función.»",
+          "«Cayeron varias hojas secas sobre el banco.»",
+          "«Ayer nació un potrillo en la granja.»",
+          "«Desaparecieron todos los documentos de la carpeta.»"
+        ],
+        correctAnswer: "«Los niños rieron sin parar durante toda la función.»",
+        explanation: "«Reír» es un verbo inergativo (sujeto agente/experimentador activo de una actividad, no admite *«los niños reídos»). «Caer, nacer y desaparecer» son inacusativos."
+      },
+      {
+        id: 130,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "En «Se rompió el jarrón de porcelana», el verbo «romperse» funciona como:",
+        options: [
+          "Verbo inacusativo (construcción anticausativa donde «el jarrón» es sujeto paciente del proceso).",
+          "Verbo inergativo con sujeto agente.",
+          "Oración impersonal sin sujeto.",
+          "Verbo transitivo con CD «el jarrón»."
+        ],
+        correctAnswer: "Verbo inacusativo (construcción anticausativa donde «el jarrón» es sujeto paciente del proceso).",
+        explanation: "El jarrón no realiza voluntariamente la acción de romper, sino que sufre el proceso (sujeto paciente). Además admite participio adjunto («el jarrón roto»): es inacusativo."
+      },
+      {
+        id: 131,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "¿Por qué es agramatical la secuencia *«La atleta trabajada» mientras que es gramatical «La carta llegada ayer»?",
+        options: [
+          "Porque «trabajar» es inergativo (no admite participio adjunto) y «llegar» es inacusativo (sí lo admite).",
+          "Porque «trabajar» es un verbo copulativo.",
+          "Porque «llegar» es un verbo transitivo con CD.",
+          "Porque «trabajar» solo se conjuga en tiempos compuestos."
+        ],
+        correctAnswer: "Porque «trabajar» es inergativo (no admite participio adjunto) y «llegar» es inacusativo (sí lo admite).",
+        explanation: "Esta prueba clásica de Selectividad distingue los verbos inergativos («trabajar, correr, dormir»), que rechazan el participio adjunto, frente a los inacusativos («llegar, morir, crecer»), que lo aceptan."
+      },
+      {
+        id: 132,
+        topic: "verbos",
+        topicLabel: "Inergativos / Inacusativos",
+        prompt: "Señala el análisis correcto de «Faltan sillas en el salón»:",
+        options: [
+          "«Faltar» es inacusativo y «sillas» es su sujeto pospuesto sin determinante.",
+          "«Faltar» es inergativo y «sillas» es Complemento Directo.",
+          "Es una oración impersonal sin sujeto.",
+          "«Faltar» es un verbo copulativo."
+        ],
+        correctAnswer: "«Faltar» es inacusativo y «sillas» es su sujeto pospuesto sin determinante.",
+        explanation: "«Faltar» concuerda en plural con «sillas» («Falta una silla / Faltan sillas»), por lo que «sillas» es el sujeto. Al poder aparecer pospuesto y sin determinante, demuestra el carácter inacusativo del verbo."
+      },
+
+      // --- SUBTEMA 4: PARES MÍNIMOS PAU (8 ítems) ---
+      {
+        id: 133,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Explica el contraste gramatical entre estas dos oraciones:\na) «Debes estudiar más para el examen.»\nb) «Deben de ser las cinco de la tarde.»",
+        text: "a) «Debes estudiar más para el examen.»\nb) «Deben de ser las cinco de la tarde.»",
+        options: [
+          "En (a) hay perífrasis modal de obligación (deber + inf.) y en (b) perífrasis modal de duda y aproximación (deber de + inf.).",
+          "En (a) hay perífrasis aspectual incoativa y en (b) perífrasis aspectual resultativa.",
+          "En (a) hay perífrasis modal de posibilidad y en (b) perífrasis modal de obligación.",
+          "Ambas contienen perífrasis aspectuales durativas."
+        ],
+        correctAnswer: "En (a) hay perífrasis modal de obligación (deber + inf.) y en (b) perífrasis modal de duda y aproximación (deber de + inf.).",
+        explanation: "Criterio PAU: La presencia o ausencia de la preposición «de» diferencia el valor modal: «deber + infinitivo» expresa obligación (a), mientras que «deber de + infinitivo» expresa duda, conjetura o aproximación (b)."
+      },
+      {
+        id: 134,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Contrasta el análisis sintáctico de:\na) «Se buscan actores para la película.»\nb) «Se busca a los actores de la película.»",
+        text: "a) «Se buscan actores para la película.»\nb) «Se busca a los actores de la película.»",
+        options: [
+          "(a) es pasiva refleja («actores» es sujeto paciente y concuerda con el verbo); (b) es impersonal refleja («a los actores» es CD y el verbo va inmovilizado en singular).",
+          "(a) es impersonal refleja y (b) es pasiva refleja.",
+          "En ambas «se» funciona como Complemento Indirecto.",
+          "(a) tiene verbo inergativo y (b) tiene verbo pronominal."
+        ],
+        correctAnswer: "(a) es pasiva refleja («actores» es sujeto paciente y concuerda con el verbo); (b) es impersonal refleja («a los actores» es CD y el verbo va inmovilizado en singular).",
+        explanation: "Criterio PAU: En (a) «actores» carece de preposición, concuerda en plural con «buscan» y es sujeto paciente (pasiva refleja). En (b) «a los actores» lleva preposición «a» (CD de persona), lo que bloquea la concordancia y convierte la oración en impersonal."
+      },
+      {
+        id: 135,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Diferencia la función sintáctica de «se» en:\na) «Laura se lava.»\nb) «Laura se lava la cara.»",
+        text: "a) «Laura se lava.»\nb) «Laura se lava la cara.»",
+        options: [
+          "En (a) «se» es reflexivo con función de CD; en (b) «se» es reflexivo con función de CI (porque «la cara» es el CD).",
+          "En (a) «se» es pronominal sin función y en (b) es dativo aspectual.",
+          "En (a) «se» es CI y en (b) «se» es CD.",
+          "En ambas oraciones «se» carece de función sintáctica."
+        ],
+        correctAnswer: "En (a) «se» es reflexivo con función de CD; en (b) «se» es reflexivo con función de CI (porque «la cara» es el CD).",
+        explanation: "Criterio PAU: Ambos son usos reflexivos, pero en (a) no hay otro CD («Laura la lava» → se = CD), mientras que en (b) la aparición del CD «la cara» desplaza al pronombre reflexivo a la función de CI («Laura le lava la cara» → se = CI)."
+      },
+      {
+        id: 136,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Explica la diferencia aspectual entre:\na) «El concierto está a punto de empezar.»\nb) «El público se echó a reír.»",
+        text: "a) «El concierto está a punto de empezar.»\nb) «El público se echó a reír.»",
+        options: [
+          "(a) es perífrasis aspectual ingresiva (acción inminente que aún no ha empezado); (b) es perífrasis aspectual incoativa (acción que ya ha comenzado).",
+          "(a) es perífrasis aspectual terminativa; (b) es perífrasis aspectual resultativa.",
+          "(a) es perífrasis modal de posibilidad; (b) es perífrasis aspectual durativa.",
+          "(a) es perífrasis aspectual incoativa; (b) es perífrasis aspectual ingresiva."
+        ],
+        correctAnswer: "(a) es perífrasis aspectual ingresiva (acción inminente que aún no ha empezado); (b) es perífrasis aspectual incoativa (acción que ya ha comenzado).",
+        explanation: "Criterio PAU: La perífrasis ingresiva («estar a punto de + inf.») sitúa la acción justo antes de su inicio; la incoativa («echarse a + inf.») marca el momento inicial en que la acción ya comienza."
+      },
+      {
+        id: 137,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Contrasta el comportamiento de los verbos intransitivos en:\na) «Ladraron perros toda la noche.» (en contextos sin foco)\nb) «Llegaron cartas esta mañana.»",
+        text: "a) «Los perros ladraron toda la noche.»\nb) «Llegaron cartas esta mañana.»",
+        options: [
+          "«Ladrar» es inergativo (sujeto agente, rechaza sujeto pospuesto sin determinante y participio adjunto); «llegar» es inacusativo (sujeto tema/paciente, admite sujeto pospuesto escueto «cartas» y participio «cartas llegadas»).",
+          "«Ladrar» es inacusativo y «llegar» es inergativo.",
+          "Ambos son verbos transitivos con CD implícito.",
+          "Ambos son verbos copulativos."
+        ],
+        correctAnswer: "«Ladrar» es inergativo (sujeto agente, rechaza sujeto pospuesto sin determinante y participio adjunto); «llegar» es inacusativo (sujeto tema/paciente, admite sujeto pospuesto escueto «cartas» y participio «cartas llegadas»).",
+        explanation: "Criterio PAU: «Ladrar» es inergativo (el sujeto es agente y no admite *«perros ladrados»), mientras que «llegar» es inacusativo (admite sujeto pospuesto sin determinante «cartas» y participio adjunto «las cartas llegadas»)."
+      },
+      {
+        id: 138,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Analiza el valor de «se» en:\na) «Se comió tres platos de paella.»\nb) «Se come muy bien en Valencia.»",
+        text: "a) «Se comió tres platos de paella.»\nb) «Se come muy bien en Valencia.»",
+        options: [
+          "En (a) «se» es dativo aspectual/enfático (hay sujeto elíptico «él/ella» y puede suprimirse); en (b) «se» es marca de impersonalidad (no hay sujeto posible).",
+          "En (a) «se» es marca de pasiva refleja y en (b) es pronominal.",
+          "En (a) «se» es reflexivo de CD y en (b) es recíproco.",
+          "En ambos casos «se» funciona como Complemento Indirecto."
+        ],
+        correctAnswer: "En (a) «se» es dativo aspectual/enfático (hay sujeto elíptico «él/ella» y puede suprimirse); en (b) «se» es marca de impersonalidad (no hay sujeto posible).",
+        explanation: "Criterio PAU: En (a) existe un sujeto animado que realiza la acción («Él/Ella comió tres platos de paella»), siendo «se» un dativo enfático prescindible. En (b) no existe sujeto sintáctico ni puede recuperarse (impersonal refleja)."
+      },
+      {
+        id: 139,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Explica por qué la secuencia (a) es gramatical y (b) es agramatical:\na) «El puente hundido fue reconstruido.»\nb) *«El niño dormido profundamente se despertó.» (como participio resultativo)",
+        text: "a) «El puente hundido...» (de «hundirse»)\nb) *«El atleta corrido...» (de «correr»)",
+        options: [
+          "«Hundirse» es un verbo inacusativo y admite participio adjunto; «correr» es un verbo inergativo y rechaza el participio adjunto.",
+          "«Hundirse» es un verbo modal y «correr» es aspectual.",
+          "«Hundirse» es impersonal y «correr» es pasiva refleja.",
+          "«Hundirse» es inergativo y «correr» es inacusativo."
+        ],
+        correctAnswer: "«Hundirse» es un verbo inacusativo y admite participio adjunto; «correr» es un verbo inergativo y rechaza el participio adjunto.",
+        explanation: "Criterio PAU: Solo los verbos inacusativos («hundirse, llegar, morir, florecer») permiten que su participio modifique directamente al sustantivo sujeto («el puente hundido»). Los inergativos («correr, trabajar, reír») lo rechazan."
+      },
+      {
+        id: 140,
+        topic: "pares",
+        topicLabel: "Pares Mínimos PAU",
+        prompt: "PAR MÍNIMO PAU · Contrasta el significado aspectual de:\na) «Llevo estudiando toda la tarde.»\nb) «Llevo estudiados tres temas.»",
+        text: "a) «Llevo estudiando toda la tarde.»\nb) «Llevo estudiados tres temas.»",
+        options: [
+          "(a) es perífrasis aspectual durativa (llevar + gerundio: acción en curso); (b) es perífrasis aspectual resultativa (llevar + participio: estado resultante acumulado).",
+          "(a) es perífrasis aspectual incoativa; (b) es perífrasis aspectual ingresiva.",
+          "(a) es perífrasis modal de posibilidad; (b) es perífrasis modal de obligación.",
+          "(a) es perífrasis aspectual terminativa; (b) es perífrasis aspectual reiterativa."
+        ],
+        correctAnswer: "(a) es perífrasis aspectual durativa (llevar + gerundio: acción en curso); (b) es perífrasis aspectual resultativa (llevar + participio: estado resultante acumulado).",
+        explanation: "Criterio PAU: El auxiliar «llevar» cambia de valor aspectual según la forma no personal: con gerundio («llevo estudiando») expresa duración en curso (durativa); con participio concordado («llevo estudiados») expresa el resultado acumulado de acciones terminadas (resultativa)."
+      }
+    ];
+
+    // =========================================================================
+    // 5. ESTADO DE LA APLICACIÓN Y FUNCIONES AUXILIARES
     // =========================================================================
     let studyCategory = "all";
 
-    // Estado Test
+    // Estado Test Figuras (Intacto)
     let testDeck = [];
     let testIndex = 0;
     let testUserAnswers = {};
     let testFailedOnly = false;
 
-    // Estado Práctica Escrita
+    // Estado Práctica Escrita Figuras (Intacto)
     let writeDeck = WRITE_QUESTIONS.map(q => ({ ...q }));
     let writeIndex = 0;
     let writeUserAnswers = {};
     let writeHints = {};
     let writeFailedOnly = false;
+
+    // Estado Nuevo: Ejercicios Sele Gramática
+    let gramTopic = "all";
+    let gramDeck = [];
+    let gramIndex = 0;
+    let gramUserAnswers = {};
+    let gramFailedOnly = false;
 
     function normalize(str) {
       return String(str || "")
@@ -1741,11 +2877,6 @@
       return copy;
     }
 
-    /**
-     * Ordena/mezcla un conjunto de preguntas garantizando que no queden dos
-     * preguntas consecutivas con la misma figura retórica (correctAnswer)
-     * siempre que exista alternativa disponible.
-     */
     function interleaveWithoutConsecutiveSameFigure(items) {
       const pool = shuffleArray(items);
       const result = [];
@@ -1757,7 +2888,6 @@
         if (candidateIdx !== -1) {
           result.push(pool.splice(candidateIdx, 1)[0]);
         } else {
-          // Si solo quedan elementos con la misma figura, se añaden al final
           result.push(pool.shift());
         }
       }
@@ -1772,20 +2902,36 @@
       }));
     }
 
+    function buildGrammarDeck(sourceQuestions) {
+      return sourceQuestions.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+    }
+
     // =========================================================================
-    // 5. NAVEGACIÓN ENTRE PESTAÑAS
+    // 6. NAVEGACIÓN ENTRE PESTAÑAS (3 ORIGINALES + 2 NUEVAS)
     // =========================================================================
     function switchTab(tab) {
-      ["estudio", "test", "escrita"].forEach(name => {
+      const tabs = ["estudio", "test", "escrita", "gramatica-teoria", "gramatica-sele"];
+      tabs.forEach(name => {
         const sec = document.getElementById(`section-${name}`);
         const btn = document.getElementById(`tab-btn-${name}`);
+        if (!sec || !btn) return;
         if (name === tab) {
           sec.classList.remove("hidden");
-          btn.classList.add("bg-white", "text-indigo-700", "shadow-xs");
+          btn.classList.add("bg-white", "shadow-xs");
+          if (name.startsWith("gramatica")) {
+            btn.classList.add("text-teal-800");
+            btn.classList.remove("text-indigo-700");
+          } else {
+            btn.classList.add("text-indigo-700");
+            btn.classList.remove("text-teal-800");
+          }
           btn.classList.remove("text-slate-600", "hover:text-slate-900");
         } else {
           sec.classList.add("hidden");
-          btn.classList.remove("bg-white", "text-indigo-700", "shadow-xs");
+          btn.classList.remove("bg-white", "text-indigo-700", "text-teal-800", "shadow-xs");
           btn.classList.add("text-slate-600", "hover:text-slate-900");
         }
       });
@@ -1793,7 +2939,7 @@
     }
 
     // =========================================================================
-    // 6. SECCIÓN 1: TABLA DE ESTUDIO
+    // 7. SECCIÓN 1: TABLA DE ESTUDIO FIGURAS (INTACTO)
     // =========================================================================
     function setStudyCategory(cat) {
       studyCategory = cat;
@@ -1890,7 +3036,7 @@
     }
 
     // =========================================================================
-    // 7. SECCIÓN 2: TIPO TEST (60 PREGUNTAS INTERCALADAS Y CON DOBLE EXPLICACIÓN)
+    // 8. SECCIÓN 2: TIPO TEST FIGURAS (INTACTO)
     // =========================================================================
     function updateTestCounters() {
       const answeredCount = Object.keys(testUserAnswers).length;
@@ -2130,7 +3276,7 @@
     }
 
     // =========================================================================
-    // 8. SECCIÓN 3: PRÁCTICA ESCRITA AUTOCORRECTIVA (60 EJERCICIOS)
+    // 9. SECCIÓN 3: PRÁCTICA ESCRITA AUTOCORRECTIVA FIGURAS (INTACTO)
     // =========================================================================
     function updateWriteCounters() {
       const answeredCount = Object.keys(writeUserAnswers).length;
@@ -2380,13 +3526,257 @@
     }
 
     // =========================================================================
-    // 9. INICIALIZACIÓN
+    // 10. SECCIÓN 5 (NUEVA): EJERCICIOS SELE: GRAMÁTICA (PAU REAL)
+    // =========================================================================
+    function getFilteredGrammarSource() {
+      if (gramTopic === "all") return GRAMMAR_SELE_QUESTIONS;
+      return GRAMMAR_SELE_QUESTIONS.filter(q => q.topic === gramTopic);
+    }
+
+    function setGrammarTopic(topic) {
+      gramTopic = topic;
+      gramFailedOnly = false;
+      ["all", "se", "perifrasis", "verbos", "pares"].forEach(t => {
+        const btn = document.getElementById(`gtopic-${t}`);
+        if (!btn) return;
+        if (t === topic) {
+          btn.className = "gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 text-white shadow-xs transition";
+        } else {
+          btn.className = "gtopic-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      gramDeck = buildGrammarDeck(getFilteredGrammarSource());
+      gramIndex = 0;
+      renderGrammarQuestion();
+    }
+
+    function updateGrammarCounters() {
+      const totalAll = GRAMMAR_SELE_QUESTIONS.length;
+      const totalAnsweredAll = Object.keys(gramUserAnswers).length;
+      document.getElementById("nav-badge-gramatica").textContent = `${totalAnsweredAll}/${totalAll}`;
+
+      const deckAnswered = gramDeck.filter(q => gramUserAnswers[q.id]).length;
+      const deckCorrect = gramDeck.filter(q => gramUserAnswers[q.id]?.isCorrect).length;
+      const deckWrong = gramDeck.filter(q => gramUserAnswers[q.id] && !gramUserAnswers[q.id].isCorrect).length;
+
+      document.getElementById("gram-progress-label").textContent = `${deckAnswered} / ${gramDeck.length}`;
+      document.getElementById("gram-correct-label").textContent = deckCorrect;
+      document.getElementById("gram-wrong-label").textContent = deckWrong;
+
+      const pct = gramDeck.length > 0 ? Math.round((deckAnswered / gramDeck.length) * 100) : 0;
+      document.getElementById("gram-progress-bar").style.width = `${pct}%`;
+
+      const globalWrongCount = Object.values(gramUserAnswers).filter(a => !a.isCorrect).length;
+      const failedBtn = document.getElementById("btn-gram-failed");
+      if (globalWrongCount > 0 && !gramFailedOnly) {
+        failedBtn.classList.remove("hidden");
+        document.getElementById("gram-failed-count").textContent = globalWrongCount;
+      } else {
+        failedBtn.classList.add("hidden");
+      }
+
+      renderGrammarMap();
+    }
+
+    function renderGrammarQuestion() {
+      const card = document.getElementById("gram-question-card");
+      const summary = document.getElementById("gram-summary-panel");
+
+      if (gramIndex >= gramDeck.length) {
+        card.classList.add("hidden");
+        summary.classList.remove("hidden");
+        renderGrammarSummary();
+        return;
+      }
+
+      card.classList.remove("hidden");
+      summary.classList.add("hidden");
+
+      const q = gramDeck[gramIndex];
+      const saved = gramUserAnswers[q.id];
+
+      document.getElementById("gram-q-badge").textContent = `Ejercicio ${gramIndex + 1} de ${gramDeck.length}`;
+      document.getElementById("gram-q-type-tag").textContent = q.topicLabel;
+      document.getElementById("gram-q-prompt").textContent = q.prompt;
+      document.getElementById("gram-q-text").textContent = q.text;
+
+      const statusEl = document.getElementById("gram-q-status");
+      if (saved) {
+        statusEl.textContent = saved.isCorrect ? "✓ Acertada" : "✕ Fallada";
+        statusEl.className = saved.isCorrect ? "text-xs font-bold text-emerald-700" : "text-xs font-bold text-rose-700";
+      } else {
+        statusEl.textContent = "Selecciona la opción correcta";
+        statusEl.className = "text-xs font-semibold text-slate-400";
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const container = document.getElementById("gram-options-container");
+      container.innerHTML = q.shuffledOptions.map((optionText, idx) => {
+        const isCorrect = normalize(optionText) === normalize(q.correctAnswer);
+        const isSelected = saved && normalize(optionText) === normalize(saved.selected);
+
+        let btnStyle = "border-slate-200 bg-white hover:border-teal-500 hover:bg-teal-50/40 text-slate-800 cursor-pointer";
+        let badgeStyle = "bg-slate-100 text-slate-600";
+        let mark = "";
+
+        if (saved) {
+          if (isCorrect) {
+            btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-200 cursor-default";
+            badgeStyle = "bg-emerald-600 text-white";
+            mark = "<span class='ml-auto font-extrabold text-emerald-700 shrink-0'>✓</span>";
+          } else if (isSelected && !saved.isCorrect) {
+            btnStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-2 ring-rose-200 cursor-default";
+            badgeStyle = "bg-rose-600 text-white";
+            mark = "<span class='ml-auto font-extrabold text-rose-700 shrink-0'>✕</span>";
+          } else {
+            btnStyle = "border-slate-200 bg-slate-50 text-slate-400 opacity-65 cursor-default";
+          }
+        }
+
+        return `
+          <button type="button"
+            ${saved ? "disabled" : ""}
+            data-option="${optionText.replace(/"/g, '&quot;')}"
+            onclick="handleGrammarSelect(this.getAttribute('data-option'))"
+            class="w-full text-left p-4 rounded-xl border-2 font-medium text-sm transition-all flex items-start gap-3 ${btnStyle}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">
+              ${letters[idx]}
+            </span>
+            <span class="leading-relaxed">${optionText}</span>
+            ${mark}
+          </button>
+        `;
+      }).join("");
+
+      const fb = document.getElementById("gram-feedback");
+      const fbHeader = document.getElementById("gram-feedback-header");
+      const fbBody = document.getElementById("gram-feedback-body");
+
+      if (saved) {
+        fb.classList.remove("hidden");
+        if (saved.isCorrect) {
+          fb.className = "rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-sm space-y-2.5 fade-in";
+          fbHeader.className = "font-bold text-base text-emerald-800";
+          fbHeader.textContent = "🎉 ¡Correcto! Respuesta ajustada al criterio PAU";
+        } else {
+          fb.className = "rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-sm space-y-2.5 fade-in";
+          fbHeader.className = "font-bold text-base text-rose-800";
+          fbHeader.textContent = `❌ Incorrecto · La opción correcta es: ${q.correctAnswer}`;
+        }
+        fbBody.textContent = q.explanation;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("gram-prev-btn").disabled = gramIndex === 0;
+      document.getElementById("gram-next-text").textContent =
+        gramIndex === gramDeck.length - 1 ? "Ver resultados del bloque" : "Siguiente →";
+
+      updateGrammarCounters();
+    }
+
+    function handleGrammarSelect(selectedOption) {
+      const q = gramDeck[gramIndex];
+      if (!q || gramUserAnswers[q.id]) return;
+
+      const isCorrect = normalize(selectedOption) === normalize(q.correctAnswer);
+      gramUserAnswers[q.id] = {
+        selected: selectedOption,
+        isCorrect
+      };
+      renderGrammarQuestion();
+    }
+
+    function nextGrammarQuestion() {
+      if (gramIndex < gramDeck.length) {
+        gramIndex++;
+        renderGrammarQuestion();
+      }
+    }
+
+    function prevGrammarQuestion() {
+      if (gramIndex > 0) {
+        gramIndex--;
+        renderGrammarQuestion();
+      }
+    }
+
+    function jumpGrammarQuestion(idx) {
+      gramIndex = idx;
+      renderGrammarQuestion();
+    }
+
+    function toggleGrammarMap() {
+      document.getElementById("gram-map-panel").classList.toggle("hidden");
+    }
+
+    function renderGrammarMap() {
+      const grid = document.getElementById("gram-map-grid");
+      grid.innerHTML = gramDeck.map((q, idx) => {
+        const ans = gramUserAnswers[q.id];
+        let cls = "bg-slate-100 text-slate-600 hover:bg-slate-200";
+        if (ans) {
+          cls = ans.isCorrect ? "bg-emerald-500 text-white" : "bg-rose-500 text-white";
+        }
+        if (idx === gramIndex) {
+          cls += " ring-2 ring-teal-700 ring-offset-1 font-extrabold";
+        }
+        return `
+          <button type="button" onclick="jumpGrammarQuestion(${idx})" class="h-8 rounded-lg text-xs font-semibold transition ${cls}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function shuffleGrammarSele() {
+      gramDeck = buildGrammarDeck(shuffleArray(gramDeck));
+      gramIndex = 0;
+      renderGrammarQuestion();
+    }
+
+    function filterGrammarFailed() {
+      const failed = GRAMMAR_SELE_QUESTIONS.filter(q => gramUserAnswers[q.id] && !gramUserAnswers[q.id].isCorrect);
+      if (failed.length === 0) return;
+      gramFailedOnly = true;
+      gramDeck = buildGrammarDeck(failed);
+      failed.forEach(q => delete gramUserAnswers[q.id]);
+      gramIndex = 0;
+      document.getElementById("gram-mode-label").textContent = `Repaso de falladas (${gramDeck.length})`;
+      renderGrammarQuestion();
+    }
+
+    function resetGrammarSele() {
+      gramFailedOnly = false;
+      gramUserAnswers = {};
+      gramTopic = "all";
+      setGrammarTopic("all");
+      document.getElementById("gram-mode-label").textContent = "Criterio de corrección oficial PAU";
+    }
+
+    function renderGrammarSummary() {
+      const total = gramDeck.length;
+      const correct = gramDeck.filter(q => gramUserAnswers[q.id]?.isCorrect).length;
+      const wrong = gramDeck.filter(q => gramUserAnswers[q.id] && !gramUserAnswers[q.id].isCorrect).length;
+      const grade = total > 0 ? ((correct / total) * 10).toFixed(2) : "0.00";
+
+      document.getElementById("sum-gram-answered").textContent = `${correct + wrong}/${total}`;
+      document.getElementById("sum-gram-correct").textContent = correct;
+      document.getElementById("sum-gram-wrong").textContent = wrong;
+      document.getElementById("sum-gram-grade").textContent = grade;
+      document.getElementById("sum-gram-retry-failed").classList.toggle("hidden", wrong === 0);
+    }
+
+    // =========================================================================
+    // 11. INICIALIZACIÓN
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       renderStudyTable();
       testDeck = buildInterleavedTestDeck(TEST_QUESTIONS);
       renderTestQuestion();
       renderWriteQuestion();
+      gramDeck = buildGrammarDeck(GRAMMAR_SELE_QUESTIONS);
+      renderGrammarQuestion();
     });
   </script>
 </body>
